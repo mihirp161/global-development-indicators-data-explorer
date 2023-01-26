@@ -4,11 +4,29 @@
 
 ### DESCRIPTION
 
+Lorem ipsum blah blah
+
 ## GROUP ??
 
 > Syeda Zahra Mahmood  
 > Kathleen Minckler
 > Mihir Patel
+
+## Installation
+
+### Prerequisites
+
+- [Go](https://golang.org/dl/)
+- [Node.js](https://nodejs.org/en/download/)
+- [Angular CLI](https://cli.angular.io/)
+
+### Steps
+
+1. Clone the repo
+2. Install dependencies: `npm run install-dependencies`
+3. Build & run the front-end: `npm run client` (leave this running)
+4. Build & run the back-end: `npm run server` (leave this running)
+5. Navigate to `http://localhost:4200/`
 
 ## Base Angular project
 
@@ -41,16 +59,3 @@ To get more help on the Angular CLI use `ng help` or go check out the [Angular C
 ## Go backend
 
 Additional files supplementing the base Angular project are based on [this tutorial](https://medium.com/@anshap1719/getting-started-with-angular-and-go-setting-up-a-boilerplate-project-8c273b81aa6), which is available as a [Github repo](https://github.com/anshap1719/angular-go-boilerplate).
-
-### Prerequisites
-
-- [Go](https://golang.org/dl/)
-- [Node.js](https://nodejs.org/en/download/)
-- [Angular CLI](https://cli.angular.io/)
-
-### Installation
-
-1. Clone the repo
-2. Install dependencies: `npm run install-dependencies`
-3. Build & run the app: `npm run start`
-4. Navigate to `http://localhost:4200/`
