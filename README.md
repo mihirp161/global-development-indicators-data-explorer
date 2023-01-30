@@ -1,15 +1,32 @@
-# Oracle Database Project for CIS4301 (SPRING 2023)
+# Oracle Database Project for CIS4301
+
+(SPRING 2023)
 
 ## GLOBAL DEVELOPMENT INDICATORS DATA EXPLORER
 
 ### DESCRIPTION
 
-Lorem ipsum blah blah
+#### Motivation
 
-## GROUP ??
+With a focus on parsing the World Bank's large dataset on global development indicators by country since 1960, we include data from the World Happiness Report as well as other datasets on factors like income inequality, democracy score, food prices, etc. in order to explore many potentially interesting and meaningful trends. 
+
+#### App
+
+> - Users can explore data used to track the relative development of countries around the world, as well as several tangentially related factors, individually by country or categorized by region/continent. 
+> - Users can view different trends by selecting one from a list.
+>   - The data can be viewed geographically on an interactive map, or graphically as a dynamic trend on a line graph.
+>   - Users can toggle between these views.
+>
+> - Within each trend, users can filter the displayed data by:
+>   - toggling between ‘view by country’ & ‘view by region/continent’
+>   - selecting a geographical region
+>   - selecting start & end years (inclusive)
+>   - selecting the specific datapoints of interest
+
+## GROUP 04
 
 > Syeda Zahra Mahmood  
-> Kathleen Minckler
+> Kathleen Minckler  
 > Mihir Patel
 
 ## Installation
@@ -28,7 +45,7 @@ Lorem ipsum blah blah
 4. Build & run the back-end: `npm run server` (leave this running)
 5. Navigate to `http://localhost:4200/`
 
-## Base Angular project
+## Angular Front-end
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.1.2.
 
@@ -48,14 +65,63 @@ Run `ng build` to build the project. The build artifacts will be stored in the `
 
 Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
 
-### Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
 ### Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
 
 ## Go backend
 
-Additional files supplementing the base Angular project are based on [this tutorial](https://medium.com/@anshap1719/getting-started-with-angular-and-go-setting-up-a-boilerplate-project-8c273b81aa6), which is available as a [Github repo](https://github.com/anshap1719/angular-go-boilerplate).
+connects to the CISE Oracle database and prints the results of a few queries.  
+It is meant to be a starting point for future projects that need to connect to the CISE Oracle database.
+
+### Installation
+
+#### Environment Variables
+
+##### GoLang
+
+> For Go to compile and run, 2 environment variables [must be set properly](https://>golang.org/doc/install):
+>
+> - GOPATH: Root of your workspace.
+>   - All Go code must be located within /GOPATH/src/
+> - GOROOT: Location of Go SDK.
+>   - Only necessary if you installed Go in a custom location.
+
+##### Oracle CISE Database
+
+> To avoid hard-coding any sensitive information into this repo, store the credentials you use to connect to the CISE Oracle database in the following environment variables on your system:
+>
+> - UFL_USERNAME
+> - ORACLE_PASSWORD
+
+#### Prerequisites
+
+> - [golang](https://golang.org/dl/)
+> - [UFL VPN]https://net-services.ufl.edu/provided-services/vpn/clients/)
+
+#### Dependencies
+
+> - [`database/sql`](https://golang.org/pkg/database/sql/): Go's standard database interface
+> - [`go_ora`](github.com/sijms/go-ora/v2): connects to Oracle database
+> - `time`: for time-related functions
+> - `os`: reads environment variables
+> - `fmt`: prints to console
+
+#### Build & Run
+
+> - Download & install dependencies: `go get .`
+> - Build & run: `go run .`
+
+### More Resources
+
+[Tutorial on Go database/sql](http://go-database-sql.org/overview.html) — general introduction to working with the database/sql package
+
+[Conversation with sijms](https://github.com/sijms/go-ora/discussions/145) — creator of the go_ora library
+
+[Introduction and overview the Oracle VS Code extension](https://www.oracle.com/database/technologies/appdev/dotnet/odtvscodequickstart.html)
+
+### Credits
+
+The backend is based on the work of [lucasjellema](https://github.com/lucasjellema/go-oracle-database), who has kindly written a [tutorial](https://blogs.oracle.com/developers/post/connecting-a-go-application-to-oracle-database) explaining his code.  
+I have made changes only to remove examples that are not relevant to our use case, and to simplify the code for others like myself who are new to Go.
+
