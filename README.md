@@ -8,11 +8,11 @@
 
 #### Motivation
 
-With a focus on parsing the World Bank's large dataset on global development indicators by country since 1960, we include data from the World Happiness Report as well as other datasets on factors like income inequality, democracy score, food prices, etc. in order to explore many potentially interesting and meaningful trends. 
+With a focus on parsing the World Bank's large dataset on global development indicators by country since 1960, we include data from the World Happiness Report as well as other datasets on factors like income inequality, democracy score, food prices, etc. in order to explore many potentially interesting and meaningful trends.
 
 #### App
 
-> - Users can explore data used to track the relative development of countries around the world, as well as several tangentially related factors, individually by country or categorized by region/continent. 
+> - Users can explore data used to track the relative development of countries around the world, as well as several tangentially related factors, individually by country or categorized by region/continent.
 > - Users can view different trends by selecting one from a list.
 >   - The data can be viewed geographically on an interactive map, or graphically as a dynamic trend on a line graph.
 >   - Users can toggle between these views.
@@ -69,37 +69,21 @@ Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
 
-## Go backend
+### Back-end
 
-connects to the CISE Oracle database and prints the results of a few queries.  
-It is meant to be a starting point for future projects that need to connect to the CISE Oracle database.
-
-### Installation
-
-#### Environment Variables
-
-##### GoLang
-
-> For Go to compile and run, 2 environment variables [must be set properly](https://>golang.org/doc/install):
->
-> - GOPATH: Root of your workspace.
->   - All Go code must be located within /GOPATH/src/
-> - GOROOT: Location of Go SDK.
->   - Only necessary if you installed Go in a custom location.
-
-##### Oracle CISE Database
+#### Back-end: Oracle CISE Database
 
 > To avoid hard-coding any sensitive information into this repo, store the credentials you use to connect to the CISE Oracle database in the following environment variables on your system:
 >
 > - UFL_USERNAME
 > - ORACLE_PASSWORD
 
-#### Prerequisites
+#### Back-end: Prerequisites
 
 > - [golang](https://golang.org/dl/)
-> - [UFL VPN]https://net-services.ufl.edu/provided-services/vpn/clients/)
+> - [UFL VPN](https://net-services.ufl.edu/provided-services/vpn/clients/)
 
-#### Dependencies
+#### Back-end: Dependencies
 
 > - [`database/sql`](https://golang.org/pkg/database/sql/): Go's standard database interface
 > - [`go_ora`](github.com/sijms/go-ora/v2): connects to Oracle database
@@ -107,7 +91,7 @@ It is meant to be a starting point for future projects that need to connect to t
 > - `os`: reads environment variables
 > - `fmt`: prints to console
 
-#### Build & Run
+#### Back-end: Build & Run
 
 > - Download & install dependencies: `go get .`
 > - Build & run: `go run .`
@@ -124,4 +108,3 @@ It is meant to be a starting point for future projects that need to connect to t
 
 The backend is based on the work of [lucasjellema](https://github.com/lucasjellema/go-oracle-database), who has kindly written a [tutorial](https://blogs.oracle.com/developers/post/connecting-a-go-application-to-oracle-database) explaining his code.  
 I have made changes only to remove examples that are not relevant to our use case, and to simplify the code for others like myself who are new to Go.
-

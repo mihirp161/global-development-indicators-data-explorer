@@ -1,0 +1,24 @@
+<div>
+  <mat-button-toggle-group [(ngModel)]="displayMode" (ngModelChange)="updateVisualization()">
+    <mat-button-toggle value="graph">Graph</mat-button-toggle>
+    <mat-button-toggle value="map">Map</mat-button-toggle>
+  </mat-button-toggle-group>
+
+  <mat-button-toggle-group [(ngModel)]="groupMode" (ngModelChange)="updateVisualization()">
+    <mat-button-toggle value="region">Region</mat-button-toggle>
+    <mat-button-toggle value="country">Country</mat-button-toggle>
+  </mat-button-toggle-group>
+
+  <mat-slider [(ngModel)]="timeRange.start" (ngModelChange)="updateVisualization()" min="1960" max="2021" step="1"></mat-slider>
+  <mat-slider [(ngModel)]="timeRange.end" (ngModelChange)="updateVisualization()" min="1960" max="2021" step="1"></mat-slider>
+
+  <mat-select [(ngModel)]="selectedVariable" (ngModelChange)="updateVisualization()">
+    <mat-option value="GDP">GDP</mat-option>
+    <mat-option value="population">Population</mat-option>
+    <!-- Add more options here -->
+  </mat-select>
+</div>
+
+<app-graph *ngIf="displayMode === 'graph'" [data]="data"></app-graph>
+<app-map *ngIf="displayMode === 'map'" [data]="data"></app-map>
+
