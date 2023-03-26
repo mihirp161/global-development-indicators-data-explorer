@@ -1,8 +1,9 @@
-<mat-toolbar>
-  Global Development Trends
-</mat-toolbar>
 <div class="container">
-    <div id="display">
-      <app-visualization></app-visualization>
-    </div>
+  <mat-toolbar>
+    Global Development Trends
+    <app-visualization-switch></app-visualization-switch>
+  </mat-toolbar>
+    <main id="display">
+      <router-outlet></router-outlet>
+    </main>
   </div>
