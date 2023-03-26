@@ -1,17 +1,42 @@
-import { HttpClient } from '@angular/common/http';
+// data.service.ts
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { QueryParams } from '../shared/models';
 
+export interface GeoJsonData {
+  type: string;
+  features: Feature[];
+}
+
+export interface Feature {
+  type: string;
+  properties: {
+    name: string;
+    avg_poverty_rate: number;
+    global_avg_poverty_rate: number;
+    timeframe: string;
+  };
+  geometry: {
+    type: string;
+    coordinates: number[][][];
+  };
+}
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DataService {
-  private apiUrl = 'http://localhost:5000/api/query';
+  private baseUrl = 'http://localhost:4201/api';
 
   constructor(private http: HttpClient) {}
 
-  queryData(queryParams: QueryParams): Observable<any> {
-    return this.http.post<any>(this.apiUrl, queryParams);
+  getPovertyData(type: string): Observable<{ count: number; year: number }[]> {
+    if (type === 'map')
+      return this.http.get<{ count: number; year: number }[]>(`${this.baseUrl}/poverty/map`);
+    else
+      return this.http.get<{ count: number; year: number }[]>(`${this.baseUrl}/poverty/graph`);
+  }
+  getGeoJsonData(): Observable<GeoJsonData> {
+    const dataUrl = "assets/data/countries.geojson"
+    return this.http.get<GeoJsonData>(dataUrl);
   }
 }
