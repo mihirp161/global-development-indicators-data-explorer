@@ -6,8 +6,8 @@ import { Component, Input } from '@angular/core';
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
-  selectedTitle : string = "poverty";
-  selectedMode : string = "graph";
+  selectedTitle !: string;
+  selectedMode !: string;
 
   onTitleSelected(title: string) {
     this.selectedTitle = title;

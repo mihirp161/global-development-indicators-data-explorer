@@ -16,6 +16,6 @@ export class ModeSwitchComponent implements OnInit {
 
   onModeChange(mode: string) {
     this.modeChanged.emit(mode);
-    this.router.navigate(['/', this.selectedTitle, mode]);
+    this.router.navigate(['/', this.selectedTitle || "poverty", mode]);
   }
 }

@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./query-list.component.scss'],
 })
 export class QueryListComponent implements OnInit {
-  queryTitles = ['poverty', 'test'];
+  queryTitles = ['poverty', 'literacy', 'vaccination'];
   @Input() selectedMode !: string;
   @Output() titleSelected = new EventEmitter<string>();
 
@@ -17,6 +17,6 @@ export class QueryListComponent implements OnInit {
 
   onTitleSelect(title: string) {
     this.titleSelected.emit(title);
-    this.router.navigate(['/', title, this.selectedMode]);
+    this.router.navigate(['/', title, this.selectedMode || "graph"]);
   }
 }

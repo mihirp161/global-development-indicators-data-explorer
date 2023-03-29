@@ -21,7 +21,7 @@ export class GraphComponent implements OnInit {
   ngOnInit(): void {
     this.route.paramMap.subscribe((params: ParamMap) => {
       this.title = params.get('title') || 'poverty';
-      this.mode = params.get('mode') || 'map';
+      this.mode = params.get('mode') || 'graph';
     });
     this.lineGraph = new D3LineGraph(this.graphContainer);
     this.fetchData();
