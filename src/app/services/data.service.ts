@@ -29,6 +29,10 @@ export class DataService {
 
   constructor(private http: HttpClient) {}
 
+  getTestData(): Observable<any> {
+      return this.http.get<{ count: number; year: number }[]>(`${this.baseUrl}/test`);
+  }
+
   getPovertyData(type: string): Observable<{ count: number; year: number }[]> {
     if (type === 'map')
       return this.http.get<{ count: number; year: number }[]>(`${this.baseUrl}/poverty/map`);

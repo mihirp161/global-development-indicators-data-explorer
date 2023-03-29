@@ -11,6 +11,9 @@ class DatabaseManager:
     def connect(self):
         return oracledb.connect(user=self.un, password=self.pw, dsn=self.cs);
 
+    def close(self, connection):
+        connection.close()
+
     def test_connection(self):
         try:
             connection = self.connect()
@@ -18,3 +21,7 @@ class DatabaseManager:
             return True
         except oracledb.Error:
             return False
+
+    def get_cursor(self):
+        return self.connect().cursor()
+    

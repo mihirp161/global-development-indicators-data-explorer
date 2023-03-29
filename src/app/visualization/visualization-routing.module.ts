@@ -4,14 +4,16 @@ import { VisualizationComponent } from './visualization.component';
 import { MapComponent } from './map/map.component';
 import { GraphComponent } from './graph/graph.component';
 
+let currentQuery = 'poverty'
+
 const routes: Routes = [
   {
-    path: '',
+    path: currentQuery,
     component: VisualizationComponent,
     children: [
+      { path: '', redirectTo: 'map', pathMatch: 'full' },
       { path: 'map', component: MapComponent },
-      { path: 'graph', component: GraphComponent },
-      { path: '', redirectTo: 'map', pathMatch: 'full' }
+      { path: 'graph', component: GraphComponent }
     ]
   }
 ];

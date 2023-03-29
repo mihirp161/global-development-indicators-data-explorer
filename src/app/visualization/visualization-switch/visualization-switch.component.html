@@ -1,9 +1,8 @@
-<!-- visualization.component.html -->
 <mat-button-toggle-group #group="matButtonToggleGroup" value="map">
-    <mat-button-toggle value="graph" aria-label="graph mode" routerLink="graph" routerLinkActive="active">
-      <mat-icon>multiline_chart</mat-icon>
-    </mat-button-toggle>
-    <mat-button-toggle value="map" aria-label="map mode" routerLink="map" routerLinkActive="active">
-      <mat-icon>public</mat-icon>
-    </mat-button-toggle>
-  </mat-button-toggle-group>
+  <mat-button-toggle value="graph" aria-label="graph mode" [routerLink]="['/graph']" routerLinkActive="active">
+    <mat-icon>multiline_chart</mat-icon>
+  </mat-button-toggle>
+  <mat-button-toggle value="map" aria-label="map mode" [routerLink]="['/map']" routerLinkActive="active">
+    <mat-icon>public</mat-icon>
+  </mat-button-toggle>
+</mat-button-toggle-group>
