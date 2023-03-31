@@ -2,25 +2,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { GeoJsonData } from '../models/geojson-data.model';
 
-export interface GeoJsonData {
-  type: string;
-  features: Feature[];
-}
-
-export interface Feature {
-  type: string;
-  properties: {
-    name: string;
-    avg_poverty_rate: number;
-    global_avg_poverty_rate: number;
-    timeframe: string;
-  };
-  geometry: {
-    type: string;
-    coordinates: number[][][];
-  };
-}
 @Injectable({
   providedIn: 'root'
 })

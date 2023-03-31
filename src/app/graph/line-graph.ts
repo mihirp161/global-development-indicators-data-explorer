@@ -1,8 +1,10 @@
 import * as d3 from 'd3';
 import { ElementRef } from '@angular/core';
+import { QueryResultData } from '../models/query-result.model';
+import { Region, Country, DevelopmentIndicator } from '../models/schema.model';
 
-export interface LineGraphData {
-  year: number;
+export interface LineGraphDataPoint {
+  year: Date;
   value: number;
 }
 
@@ -19,12 +21,13 @@ export class LineGraph {
   private width: number;
   private height: number;
 
-  private xScale = d3.scaleLinear();
+  private xScale = d3.scaleTime();
   private yScale = d3.scaleLinear();
   private xAxis!: d3.Axis<d3.NumberValue>;
   private yAxis!: d3.Axis<d3.NumberValue>;
 
-  private data: LineGraphData[] = [];
+  // private queryData!: QueryResultData;
+  private graphData: LineGraphDataPoint[] = [];
   private customization: LineGraphCustomization;
 
   constructor(
@@ -100,20 +103,40 @@ export class LineGraph {
       .style('text-anchor', 'middle')
       .text(y);
   }
-
-  setData(data: LineGraphData[]): void {
-    if (!data || !Array.isArray(data) || data.length === 0)
-      console.error('Invalid data provided');
-    else {
-      this.updateData(data);
-      this.drawLine(data);
-    }
+  private throwError(message: string, data: string): void {
+    console.error(message);
+    console.error(data);
   }
 
-  private validateData(data: LineGraphData[]): boolean {
+  setData(data: QueryResultData): void {
+    if (!data) {
+      this.throwError('No data provided', JSON.stringify(data));
+      if (!Array.isArray(data)) {
+        this.throwError('Invalid data format', JSON.stringify(data));
+        return;
+      }
+    }
+    
+    data.regions.forEach((region) => {
+        for (let country of region.countries) {
+          for (let indicator of country.indicators) {
+            for (let d of indicator.data) {
+              this.graphData.push({
+              year: new Date(d.year, 0, 1),
+              value: d.value
+            });
+          }}}
+        return;
+      });
+    this.updateData(this.graphData);
+    this.drawLine(this.graphData);
+    
+  }
+
+  private validateData(data: LineGraphDataPoint[]): boolean {
     let valid = true;
     data.forEach((d, i) => {
-      if (typeof d.year !== 'number' || typeof d.value !== 'number') {
+      if (!(d.year instanceof Date) || typeof d.value !== 'number') {
         console.error(`Invalid data format at index ${i}`);
         valid = false;
       }
@@ -121,23 +144,23 @@ export class LineGraph {
     return valid;
   }
 
-  private updateDomain(data: LineGraphData[]): void {
-    this.xScale.domain(d3.extent(data, d => d.year) as [number, number]);
+  private updateDomain(data: LineGraphDataPoint[]): void {
+    this.xScale.domain(d3.extent(data, d => d.year) as [Date, Date]);
     this.yScale.domain(d3.extent(data, d => d.value) as [number, number]);
   }
   
 
   private setScales(): void {
-    this.xScale = d3.scaleLinear().range([0, this.width]);
+    this.xScale = d3.scaleTime().range([0, this.width]);
     this.yScale = d3.scaleLinear().range([this.height, 0]);
   
-    if (this.data.length > 0) {
-      this.updateDomain(this.data);
+    if (this.graphData.length > 0) {
+      this.updateDomain(this.graphData);
     }
   }
 
-  private drawLine(data: LineGraphData[]): void {
-    const lineGenerator = d3.line<LineGraphData>()
+  private drawLine(data: LineGraphDataPoint[]): void {
+    const lineGenerator = d3.line<LineGraphDataPoint>()
       .x((d) => this.xScale(d.year))
       .y((d) => this.yScale(d.value));
 
@@ -151,13 +174,13 @@ export class LineGraph {
       .style('stroke-width', '2');
   }
 
-  updateData(data: LineGraphData[]): void {
+  updateData(data: LineGraphDataPoint[]): void {
     if (!this.validateData(data)) {
       console.error('Invalid data provided');
       return;
     }
     
-    this.data = data;
+    this.graphData = data;
     this.updateDomain(data);
 
     this.svg.select('.x-axis').transition().duration(750).call(this.xAxis);
@@ -177,5 +200,29 @@ export class LineGraph {
     this.svg
       .selectAll('.x-axis .tick, .y-axis .tick')
       .style('stroke', this.customization.tickColor);
+  }
+
+  drawLegend(): void {
+    const legend = this.svg
+      .append('g')
+      .attr('class', 'legend');
+      // .attr('transform', `translate(${this.width - 100}, 0)`);
+
+    legend
+      .append('rect')
+      .attr('x', 0)
+      .attr('y', 0)
+      .attr('width', 18)
+      .attr('height', 18)
+      .style('fill', this.customization.lineColor);
+
+    legend
+      .append('text')
+      .attr('x', 24)
+      .attr('y', 9)
+      .attr('dy', '.35em')
+      .style('text-anchor', 'start')
+      .style('font-family', this.customization.font)
+      .text('Poverty Rate');
   }
 }

@@ -1,0 +1,62 @@
+{ "Region" : [
+    {
+      "regionName": "Africa",
+      "countries": [
+        {
+          "countryName": "Algeria",
+          "developmentIndicators": [
+            {
+              "year": 2014,
+              "indicatorName": "Poverty and Income",
+              "topic": "Poverty",
+              "unitsOfMeasure": "Percentage",
+              "value": 0.1
+            },
+            {
+              "year": 2015,
+              "indicatorName": "Poverty and Income",
+              "topic": "Poverty",
+              "unitsOfMeasure": "Percentage",
+              "value": 0.1
+            },
+            {
+              "year": 2016,
+              "indicatorName": "Poverty and Income",
+              "topic": "Poverty",
+              "unitsOfMeasure": "Percentage",
+              "value": 0.1
+            },
+            {
+              "year": 2017,
+              "indicatorName": "Poverty and Income",
+              "topic": "Poverty",
+              "unitsOfMeasure": "Percentage",
+              "value": 0.1
+            },
+            {
+              "year": 2018,
+              "indicatorName": "Poverty and Income",
+              "topic": "Poverty",
+              "unitsOfMeasure": "Percentage",
+              "value": 0.1
+            },
+            {
+              "year": 2019,
+              "indicatorName": "Poverty and Income",
+              "topic": "Poverty",
+              "unitsOfMeasure": "Percentage",
+              "value": 0.1
+            },
+            {
+              "year": 2020,
+              "indicatorName": "Poverty and Income",
+              "topic": "Poverty",
+              "unitsOfMeasure": "Percentage",
+              "value": 0.1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
