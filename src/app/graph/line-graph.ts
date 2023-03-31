@@ -1,17 +1,4 @@
-import {
-  select,
-  Selection,
-  ScaleTime,
-  ScaleLinear,
-  axisBottom,
-  axisLeft,
-  line,
-  scaleTime,
-  scaleLinear,
-  extent,
-  max,
-  bisector,
-} from 'd3';
+import * as d3 from 'd3';
 import { ElementRef } from '@angular/core';
 
 export interface LineGraphData {
@@ -32,12 +19,12 @@ export class LineGraph {
   private width: number;
   private height: number;
 
-  private x!: ScaleTime<number, number>;
-  private y!: ScaleLinear<number, number>;
-  private xAxis: any;
-  private yAxis: any;
+  private xScale = d3.scaleLinear();
+  private yScale = d3.scaleLinear();
+  private xAxis!: d3.Axis<d3.NumberValue>;
+  private yAxis!: d3.Axis<d3.NumberValue>;
 
-  private data!: LineGraphData[];
+  private data: LineGraphData[] = [];
   private customization: LineGraphCustomization;
 
   constructor(
@@ -59,7 +46,7 @@ export class LineGraph {
   }
 
   private createSvg(): void {
-    this.svg = select(this.graphContainer.nativeElement)
+    this.svg = d3.select(this.graphContainer.nativeElement)
       .append('svg')
       .attr('width', this.width + this.margin.left + this.margin.right)
       .attr('height', this.height + this.margin.top + this.margin.bottom)
@@ -68,10 +55,10 @@ export class LineGraph {
   }
 
   private initializeAxes(): void {
-    this.x = scaleTime().range([0, this.width]);
-    this.y = scaleLinear().range([this.height, 0]);
-    this.xAxis = axisBottom(this.x);
-    this.yAxis = axisLeft(this.y);
+    this.setScales();
+    
+    this.xAxis = d3.axisBottom(this.xScale);
+    this.yAxis = d3.axisLeft(this.yScale);
   }
 
   private createAxes(): void {
@@ -115,11 +102,11 @@ export class LineGraph {
   }
 
   setData(data: LineGraphData[]): void {
-    if (!data || !Array.isArray(data) || data.length === 0) {
+    if (!data || !Array.isArray(data) || data.length === 0)
       console.error('Invalid data provided');
-    } else if (this.validateData(data)) {
+    else {
       this.updateData(data);
-      this.drawLine();
+      this.drawLine(data);
     }
   }
 
@@ -135,45 +122,46 @@ export class LineGraph {
   }
 
   private updateDomain(data: LineGraphData[]): void {
-    this.x.domain(extent(data, d => d.year) as [number, number]);
-    this.y.domain([0, max(data, d => d.value) as number])
+    this.xScale.domain(d3.extent(data, d => d.year) as [number, number]);
+    this.yScale.domain(d3.extent(data, d => d.value) as [number, number]);
   }
-  private updateScales(data: LineGraphData[]): void {
-    this.xAxis = scaleLinear()
-      .domain(extent(data, d => d.year) as [number, number])
-      .range([0, this.width]);
+  
 
-    this.yAxis = scaleLinear()
-      .domain([0, max(data, d => d.value) as number])
-      .range([this.height, 0]);
+  private setScales(): void {
+    this.xScale = d3.scaleLinear().range([0, this.width]);
+    this.yScale = d3.scaleLinear().range([this.height, 0]);
+  
+    if (this.data.length > 0) {
+      this.updateDomain(this.data);
+    }
   }
 
-  private drawLine(): void {
-    const lineGenerator = line<LineGraphData>()
-      .x((d) => this.x(d.year))
-      .y((d) => this.y(d.value));
+  private drawLine(data: LineGraphData[]): void {
+    const lineGenerator = d3.line<LineGraphData>()
+      .x((d) => this.xScale(d.year))
+      .y((d) => this.yScale(d.value));
 
     this.svg
       .append('path')
-      .datum(this.data)
+      .datum(data)
       .attr('class', 'line')
       .attr('d', lineGenerator)
       .style('fill', 'none')
       .style('stroke', this.customization.lineColor)
-      .style('stroke-width', '2px');
+      .style('stroke-width', '2');
   }
 
   updateData(data: LineGraphData[]): void {
-    this.validateData(data);
+    if (!this.validateData(data)) {
+      console.error('Invalid data provided');
+      return;
+    }
+    
     this.data = data;
-    this.updateDomain(this.data);
-    this.updateScales(this.data);
+    this.updateDomain(data);
 
     this.svg.select('.x-axis').transition().duration(750).call(this.xAxis);
-
     this.svg.select('.y-axis').transition().duration(750).call(this.yAxis);
-
-    this.drawLine();
   }
 
   setCustomization(customization: LineGraphCustomization): void {

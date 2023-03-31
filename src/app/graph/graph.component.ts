@@ -36,7 +36,7 @@ export class GraphComponent implements OnInit {
       { year: 2010, value: 20 },
       { year: 2020, value: 15 },
       ];
-      }
+  }
 
   // private fetchData(): void {
   //   this.dataService.getPovertyData("graph").subscribe((data: { count: number, year: number }[]) => {
