@@ -38,8 +38,8 @@ CREATE TABLE PovertyAndIncome (
     median FLOAT, 
     povertyGap FLOAT, 
     headCount INTEGER, 
-    PRIMARY KEY(indicatorID, countryID, year)
-    FOREIGN KEY (indicatorID) REFERENCES DevelopmentIndicator(indicatorID)
+    PRIMARY KEY(indicatorID, countryID, year),
+    FOREIGN KEY (indicatorID) REFERENCES DevelopmentIndicator(indicatorID),
     FOREIGN KEY (countryID) REFERENCES Country(countryID)
 );
 

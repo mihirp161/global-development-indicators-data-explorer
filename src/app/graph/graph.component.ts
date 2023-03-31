@@ -1,6 +1,6 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { DataService } from '../services/data.service';
-import { D3LineGraph } from './d3-line-graph';
+import { LineGraph, LineGraphData } from '../graph/line-graph';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 
 @Component({
@@ -10,8 +10,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 })
 export class GraphComponent implements OnInit {
   @ViewChild('graphContainer', { static: true }) graphContainer!: ElementRef;
-
-  private lineGraph!: D3LineGraph;
+  private lineGraph!: LineGraph;
 
   title!: string;
   mode!: string;
@@ -23,13 +22,25 @@ export class GraphComponent implements OnInit {
       this.title = params.get('title') || 'poverty';
       this.mode = params.get('mode') || 'graph';
     });
-    this.lineGraph = new D3LineGraph(this.graphContainer);
-    this.fetchData();
+    this.lineGraph = new LineGraph(this.graphContainer);
+    this.lineGraph.setData(this.getSampleData());
   }
 
-  private fetchData(): void {
-    this.dataService.getPovertyData("graph").subscribe((data: { count: number, year: number }[]) => {
-      this.lineGraph.setData(data);
-    });
-  }
+  private getSampleData(): LineGraphData[] {
+    return [
+      { year: 1960, value: 50 },
+      { year: 1970, value: 40 },
+      { year: 1980, value: 35 },
+      { year: 1990, value: 30 },
+      { year: 2000, value: 25 },
+      { year: 2010, value: 20 },
+      { year: 2020, value: 15 },
+      ];
+      }
+
+  // private fetchData(): void {
+  //   this.dataService.getPovertyData("graph").subscribe((data: { count: number, year: number }[]) => {
+  //     this.lineGraph.setData(data);
+  //   });
+  // }
 }

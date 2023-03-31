@@ -3,7 +3,7 @@ import oracledb
 
 class DataManager:
     def __init__(self, cursor, 
-                 schema_file='src/server/db/data/schema.sql', 
+                 schema_file='src/server/db/test/schema.sql', 
                  mock_data_file='src/server/db/test/data.json'):
         self.cursor = cursor
         self.schema_file = schema_file
@@ -12,7 +12,7 @@ class DataManager:
     def init_db(self):
         self.drop_tables(self.cursor)
         self.create_tables(self.cursor)
-        # self.load_mock_data(self.cursor)
+        self.load_mock_data(self.cursor)
 
     def table_exists(self, table_name, cursor):
         try:

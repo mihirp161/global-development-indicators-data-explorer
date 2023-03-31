@@ -29,7 +29,9 @@ CREATE TABLE PovertyAndIncome (
     median FLOAT,  
     povertyGap FLOAT,  
     headCount INTEGER,  
-    PRIMARY KEY(indicatorID, countryID, year)
+    PRIMARY KEY(indicatorID, countryID, year),
+    FOREIGN KEY (indicatorID) REFERENCES DevelopmentIndicator(indicatorID),
+    FOREIGN KEY (countryID) REFERENCES Country(countryID)
 );
 
 ALTER TABLE Country ADD CONSTRAINT FK_CountryREFRegion
