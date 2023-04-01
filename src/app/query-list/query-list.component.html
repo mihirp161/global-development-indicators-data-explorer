@@ -1,0 +1,9 @@
+<mat-button-toggle-group id="query-titles" value="poverty">
+    <mat-button-toggle 
+    *ngFor="let title of queryTitles" 
+    (click)="onTitleSelect(title)" 
+    value="{{title}}">
+        {{ title }}
+    </mat-button-toggle>
+  </mat-button-toggle-group>
+  

@@ -1,4 +1,3 @@
-// d3-line-graph.ts
 import { ElementRef } from '@angular/core';
 import * as d3 from 'd3';
 
@@ -14,14 +13,6 @@ export class D3LineGraph {
   setData(data: { count: number; year: number }[]): void {
     this.updateScales(data);
     this.render(data);
-  }
-
-  show(): void {
-    this.svg.style('display', 'block');
-  }
-
-  hide(): void {
-    this.svg.style('display', 'none');
   }
 
   private initSvg(): void {

@@ -1,7 +1,8 @@
 // map.component.ts
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
-import { DataService } from '../../services/data.service';
+import { DataService } from '../services/data.service';
 import { D3GeoMap } from './d3-geo-map';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 
 @Component({
   selector: 'app-map',
@@ -15,9 +16,16 @@ export class MapComponent implements OnInit {
   
   private geoMap!: D3GeoMap;
 
-  constructor(private dataService: DataService) {}
+  title!: string;
+  mode!: string;
+
+  constructor(private dataService: DataService, private route: ActivatedRoute) {}
 
   ngOnInit(): void {
+    this.route.paramMap.subscribe((params: ParamMap) => {
+      this.title = params.get('title') || 'poverty';
+      this.mode = params.get('mode') || 'map';
+    });
     this.geoMap = new D3GeoMap(this.mapContainer);
     this.fetchData();
   }

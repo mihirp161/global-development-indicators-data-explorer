@@ -5,20 +5,24 @@ import { HttpClientModule } from '@angular/common/http';
 
 import { DataService } from './services/data.service';
 import { AppComponent } from './app.component';
-import { VisualizationModule } from './visualization/visualization.module';
+import { MaterialModule } from './material.module';
+import { QueryListComponent } from './query-list/query-list.component';
 
 import { AppRoutingModule } from './app-routing.module';
+import { ModeSwitchComponent } from './mode-switch/mode-switch.component';
 
 @NgModule({
   declarations: [
     AppComponent,
+    QueryListComponent,
+    ModeSwitchComponent
   ],
   imports: [
     BrowserModule,
     HttpClientModule,
     BrowserAnimationsModule,
     AppRoutingModule,
-    VisualizationModule
+    MaterialModule
   ],
   providers: [DataService],
   bootstrap: [AppComponent],

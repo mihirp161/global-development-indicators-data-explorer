@@ -9,8 +9,8 @@
 
 mat-toolbar {
   flex: 0 0 auto;
+  justify-content: space-between;
 }
-
 app-graph,
 app-map {
   flex: 1 1 auto;

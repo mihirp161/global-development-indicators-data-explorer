@@ -1,7 +1,7 @@
 import { ElementRef } from '@angular/core';
 import * as d3 from 'd3';
 import { FeatureCollection } from 'geojson';
-import { GeoJsonData, Feature } from '../../services/data.service';
+import { GeoJsonData, Feature } from '../models/geojson-data.model';
 import { geoPath, geoNaturalEarth1 } from 'd3-geo';
 
 export class D3GeoMap {

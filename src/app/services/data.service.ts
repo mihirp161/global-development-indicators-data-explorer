@@ -2,25 +2,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { GeoJsonData } from '../models/geojson-data.model';
 
-export interface GeoJsonData {
-  type: string;
-  features: Feature[];
-}
-
-export interface Feature {
-  type: string;
-  properties: {
-    name: string;
-    avg_poverty_rate: number;
-    global_avg_poverty_rate: number;
-    timeframe: string;
-  };
-  geometry: {
-    type: string;
-    coordinates: number[][][];
-  };
-}
 @Injectable({
   providedIn: 'root'
 })
@@ -28,6 +11,10 @@ export class DataService {
   private baseUrl = 'http://localhost:4201/api';
 
   constructor(private http: HttpClient) {}
+
+  getTestData(): Observable<any> {
+      return this.http.get<{ count: number; year: number }[]>(`${this.baseUrl}/test`);
+  }
 
   getPovertyData(type: string): Observable<{ count: number; year: number }[]> {
     if (type === 'map')
