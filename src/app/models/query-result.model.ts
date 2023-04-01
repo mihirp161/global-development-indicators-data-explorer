@@ -10,7 +10,12 @@ export interface QueryResultData {
               indicatorName: string;
               topic: string;
               unitsOfMeasure: string;
-              data: [{ year: number; value: number }];
+              data: [
+                {
+                  year: number;
+                  value: number;
+                }
+              ];
             }
           ];
         }

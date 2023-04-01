@@ -7,7 +7,14 @@ export interface LineGraphDataPoint {
   year: Date;
   value: number;
 }
-
+interface LineGraphData {
+  region: string;
+  country: string;
+  indicators: {
+    indicator: string,
+    data: LineGraphDataPoint[];
+  };
+}
 interface LineGraphCustomization {
   font: string;
   lineColor: string;
@@ -27,6 +34,7 @@ export class LineGraph {
   private yAxis!: d3.Axis<d3.NumberValue>;
 
   // private queryData!: QueryResultData;
+  private graphs: LineGraphData[] = [];
   private graphData: LineGraphDataPoint[] = [];
   private customization: LineGraphCustomization;
 
@@ -116,21 +124,33 @@ export class LineGraph {
         return;
       }
     }
+    const labels: string[] = [];
     
     data.regions.forEach((region) => {
         for (let country of region.countries) {
+          labels.push(country.countryName);
           for (let indicator of country.indicators) {
-            for (let d of indicator.data) {
-              this.graphData.push({
-              year: new Date(d.year, 0, 1),
-              value: d.value
-            });
-          }}}
-        return;
-      });
-    this.updateData(this.graphData);
-    this.drawLine(this.graphData);
+            this.graphs.push({
+              region: region.regionName,
+              country: country.countryName,
+              indicators: {
+                indicator: indicator.indicatorName,
+                data: indicator.data.map((d) => {
+                  return {
+                    year: new Date(d.year, 0, 1),
+                    value: d.value,
+                  } as LineGraphDataPoint;
+                }),
+              }})
+            }}
+          
+          });
     
+    for (let graph of this.graphs) {
+      this.updateData(graph.indicators.data);
+      this.drawLine(graph.indicators.data);
+    }
+    this.drawLegend(labels)
   }
 
   private validateData(data: LineGraphDataPoint[]): boolean {
@@ -202,27 +222,36 @@ export class LineGraph {
       .style('stroke', this.customization.tickColor);
   }
 
-  drawLegend(): void {
+  drawLegend(labels: string[]): void {
     const legend = this.svg
       .append('g')
-      .attr('class', 'legend');
-      // .attr('transform', `translate(${this.width - 100}, 0)`);
+      .attr('class', 'legend')
+      .attr('transform', `translate(${this.width - 100}, 0)`);
 
-    legend
+
+
+    let location = 0;
+
+    for (let label of labels) {
+      // draw box labelling line color
+      legend
       .append('rect')
       .attr('x', 0)
-      .attr('y', 0)
+      .attr('y', location += 20)
       .attr('width', 18)
       .attr('height', 18)
       .style('fill', this.customization.lineColor);
 
-    legend
-      .append('text')
-      .attr('x', 24)
-      .attr('y', 9)
-      .attr('dy', '.35em')
-      .style('text-anchor', 'start')
-      .style('font-family', this.customization.font)
-      .text('Poverty Rate');
+
+      // draw text next to box
+      legend
+        .append('text')
+        .attr('x', 24)
+        .attr('y', location)
+        .attr('dy', '.35em')
+        .style('text-anchor', 'start')
+        .style('font-family', this.customization.font)
+        .text(label);
+    }
   }
 }
