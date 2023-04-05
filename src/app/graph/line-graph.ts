@@ -1,26 +1,11 @@
 import * as d3 from 'd3';
 import { ElementRef } from '@angular/core';
-import { QueryResultData } from '../models/query-result.model';
-import { Region, Country, DevelopmentIndicator } from '../models/schema.model';
-
-export interface LineGraphDataPoint {
-  year: Date;
-  value: number;
-}
-interface LineGraphData {
-  region: string;
-  country: string;
-  indicators: {
-    indicator: string,
-    data: LineGraphDataPoint[];
-  };
-}
-interface LineGraphCustomization {
-  font: string;
-  lineColor: string;
-  axisColor: string;
-  tickColor: string;
-}
+import { QueryResult } from '../models/query-result.model';
+import {
+  LineGraphData,
+  LineGraphDataPoint,
+  LineGraphCustomization,
+} from '../models/line-graph-data.model';
 
 export class LineGraph {
   private svg = this.graphContainer.nativeElement;
@@ -33,7 +18,7 @@ export class LineGraph {
   private xAxis!: d3.Axis<d3.NumberValue>;
   private yAxis!: d3.Axis<d3.NumberValue>;
 
-  // private queryData!: QueryResultData;
+  // private queryData!: QueryResult;
   private graphs: LineGraphData[] = [];
   private graphData: LineGraphDataPoint[] = [];
   private customization: LineGraphCustomization;
@@ -50,14 +35,15 @@ export class LineGraph {
       axisColor: 'black',
       tickColor: 'black',
     };
-    
+
     this.createSvg();
     this.initializeAxes();
     this.createAxes();
   }
 
   private createSvg(): void {
-    this.svg = d3.select(this.graphContainer.nativeElement)
+    this.svg = d3
+      .select(this.graphContainer.nativeElement)
       .append('svg')
       .attr('width', this.width + this.margin.left + this.margin.right)
       .attr('height', this.height + this.margin.top + this.margin.bottom)
@@ -67,7 +53,7 @@ export class LineGraph {
 
   private initializeAxes(): void {
     this.setScales();
-    
+
     this.xAxis = d3.axisBottom(this.xScale);
     this.yAxis = d3.axisLeft(this.yScale);
   }
@@ -85,102 +71,66 @@ export class LineGraph {
   }
 
   private createLabels(title: string, x: string, y: string): void {
-    // title
+    this.createLabel(title, this.width / 2, -10, false); // title
+    this.createLabel(
+      x,
+      this.width / 2,
+      this.height + this.margin.bottom,
+      false
+    ); // x-axis
+    this.createLabel(y, -this.height / 2, -40, true); // y-axis
+  }
+
+  private createLabel(title: string, x: number, y: number, rotate: boolean) {
     this.svg
       .append('text')
-      .attr('x', this.width / 2)
-      .attr('y', -10)
+      .attr('transform', `${rotate ? 'rotate(-90)' : ''}`)
+      .attr('x', x)
+      .attr('y', y)
       .style('text-anchor', 'middle')
       .text(title);
-
-    // x-axis label
-    this.svg
-    .append('text')
-    .attr('x', this.width / 2)
-    .attr('y', this.height + this.margin.bottom)
-    .style('text-anchor', 'middle')
-    .text(x);
-
-    // y-axis label
-    this.svg
-      .append('text')
-      .attr('transform', 'rotate(-90)')
-      .attr('x', 0 - this.height / 2)
-      .attr('y', -40)
-      .attr('dy', '.71em')
-      .style('text-anchor', 'middle')
-      .text(y);
   }
+
   private throwError(message: string, data: string): void {
     console.error(message);
     console.error(data);
   }
 
-  setData(data: QueryResultData): void {
-    if (!data) {
-      this.throwError('No data provided', JSON.stringify(data));
-      if (!Array.isArray(data)) {
-        this.throwError('Invalid data format', JSON.stringify(data));
-        return;
-      }
-    }
+  setData(data: LineGraphData[]): void {
     const labels: string[] = [];
-    
-    data.regions.forEach((region) => {
-        for (let country of region.countries) {
-          labels.push(country.countryName);
-          for (let indicator of country.indicators) {
-            this.graphs.push({
-              region: region.regionName,
-              country: country.countryName,
-              indicators: {
-                indicator: indicator.indicatorName,
-                data: indicator.data.map((d) => {
-                  return {
-                    year: new Date(d.year, 0, 1),
-                    value: d.value,
-                  } as LineGraphDataPoint;
-                }),
-              }})
-            }}
-          
-          });
-    
-    for (let graph of this.graphs) {
-      this.updateData(graph.indicators.data);
-      this.drawLine(graph.indicators.data);
-    }
+
+    data.forEach((graph: LineGraphData) => {
+      // labels.push(graph.region);
+      labels.push(graph.country);
+      this.graphs.push(graph);
+
+      graph.indicators.forEach(
+        (indicator: { indicator: string; data: LineGraphDataPoint[] }) => {
+          this.updateData(indicator.data);
+          this.drawLine(indicator.data);
+        }
+      );
+    });
     this.drawLegend(labels)
   }
 
-  private validateData(data: LineGraphDataPoint[]): boolean {
-    let valid = true;
-    data.forEach((d, i) => {
-      if (!(d.year instanceof Date) || typeof d.value !== 'number') {
-        console.error(`Invalid data format at index ${i}`);
-        valid = false;
-      }
-    });
-    return valid;
-  }
-
   private updateDomain(data: LineGraphDataPoint[]): void {
-    this.xScale.domain(d3.extent(data, d => d.year) as [Date, Date]);
-    this.yScale.domain(d3.extent(data, d => d.value) as [number, number]);
+    this.xScale.domain(d3.extent(data, (d) => d.year) as [Date, Date]);
+    this.yScale.domain(d3.extent(data, (d) => d.value) as [number, number]);
   }
-  
 
   private setScales(): void {
     this.xScale = d3.scaleTime().range([0, this.width]);
     this.yScale = d3.scaleLinear().range([this.height, 0]);
-  
+
     if (this.graphData.length > 0) {
       this.updateDomain(this.graphData);
     }
   }
 
   private drawLine(data: LineGraphDataPoint[]): void {
-    const lineGenerator = d3.line<LineGraphDataPoint>()
+    const lineGenerator = d3
+      .line<LineGraphDataPoint>()
       .x((d) => this.xScale(d.year))
       .y((d) => this.yScale(d.value));
 
@@ -195,11 +145,6 @@ export class LineGraph {
   }
 
   updateData(data: LineGraphDataPoint[]): void {
-    if (!this.validateData(data)) {
-      console.error('Invalid data provided');
-      return;
-    }
-    
     this.graphData = data;
     this.updateDomain(data);
 
@@ -228,20 +173,17 @@ export class LineGraph {
       .attr('class', 'legend')
       .attr('transform', `translate(${this.width - 100}, 0)`);
 
-
-
     let location = 0;
 
     for (let label of labels) {
       // draw box labelling line color
       legend
-      .append('rect')
-      .attr('x', 0)
-      .attr('y', location += 20)
-      .attr('width', 18)
-      .attr('height', 18)
-      .style('fill', this.customization.lineColor);
-
+        .append('rect')
+        .attr('x', 0)
+        .attr('y', (location += 20))
+        .attr('width', 18)
+        .attr('height', 18)
+        .style('fill', this.customization.lineColor);
 
       // draw text next to box
       legend

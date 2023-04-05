@@ -1,8 +1,9 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { LineGraph } from '../graph/line-graph';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { QueryResultData } from '../models/query-result.model';
-import {ApiService} from '../services/api.service';
+import { QueryResult } from '../models/query-result.model';
+import { QueryDataService } from '../services/query-data.service';
+import { LineGraphData } from '../models/line-graph-data.model';
 
 @Component({
   selector: 'app-graph',
@@ -16,7 +17,7 @@ export class GraphComponent implements OnInit {
   title!: string;
   mode!: string;
 
-  constructor(private apiService: ApiService, private route: ActivatedRoute) {}
+  constructor(private queryDataService: QueryDataService, private route: ActivatedRoute) {}
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params: ParamMap) => {
@@ -24,14 +25,9 @@ export class GraphComponent implements OnInit {
       this.mode = params.get('mode') || 'graph';
     });
     this.lineGraph = new LineGraph(this.graphContainer);
-    this.apiService.getData().subscribe((data: QueryResultData) => {
+    this.queryDataService.queries.subscribe((data: LineGraphData[]) => {
       this.lineGraph.setData(data);
     });
   }
 
-  // private fetchData(): void {
-  //   this.dataService.getPovertyData("graph").subscribe((data: { count: number, year: number }[]) => {
-  //     this.lineGraph.setData(data);
-  //   });
-  // }
 }
