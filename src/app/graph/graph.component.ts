@@ -1,7 +1,6 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { LineGraph } from '../graph/line-graph';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { QueryResult } from '../models/query-result.model';
 import { QueryDataService } from '../services/query-data.service';
 import { LineGraphData } from '../models/line-graph-data.model';
 

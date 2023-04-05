@@ -2,9 +2,6 @@ import { Injectable } from '@angular/core';
 import {
   QueryResult,
   Region,
-  Country,
-  Indicator,
-  Data,
 } from '../models/query-result.model';
 import {
   LineGraphData,

@@ -1,6 +1,5 @@
 import * as d3 from 'd3';
 import { ElementRef } from '@angular/core';
-import { QueryResult } from '../models/query-result.model';
 import {
   LineGraphData,
   LineGraphDataPoint,
@@ -89,11 +88,6 @@ export class LineGraph {
       .attr('y', y)
       .style('text-anchor', 'middle')
       .text(title);
-  }
-
-  private throwError(message: string, data: string): void {
-    console.error(message);
-    console.error(data);
   }
 
   setData(data: LineGraphData[]): void {
