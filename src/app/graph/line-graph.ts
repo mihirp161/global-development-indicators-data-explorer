@@ -1,9 +1,23 @@
-import * as d3 from 'd3';
+import {
+  select,
+  scaleLinear,
+  ScaleLinear,
+  scaleOrdinal,
+  ScaleOrdinal,
+  line,
+  Line,
+  axisBottom,
+  axisLeft,
+  Axis,
+  pointer,
+  extent,
+  format,
+} from 'd3';
+import * as d3ColorScale from 'd3-scale-chromatic';
 import { ElementRef } from '@angular/core';
 import {
   LineGraphData,
   LineGraphDataPoint,
-  LineGraphCustomization,
 } from '../models/line-graph-data.model';
 
 export class LineGraph {
@@ -12,49 +26,42 @@ export class LineGraph {
   private width: number;
   private height: number;
 
-  private xScale = d3.scaleTime();
-  private yScale = d3.scaleLinear();
-  private xAxis!: d3.Axis<d3.NumberValue>;
-  private yAxis!: d3.Axis<d3.NumberValue>;
+  private xScale: ScaleLinear<number, number> = scaleLinear();
+  private yScale: ScaleLinear<number, number> = scaleLinear();
+  private xAxis!: Axis<number | { valueOf(): number }>;
+  private yAxis!: Axis<number | { valueOf(): number }>;
+  private colorScale: ScaleOrdinal<string, string> = scaleOrdinal(
+    d3ColorScale.schemeCategory10
+  );
 
-  // private queryData!: QueryResult;
   private graphs: LineGraphData[] = [];
-  private graphData: LineGraphDataPoint[] = [];
-  private customization: LineGraphCustomization;
 
-  constructor(
-    private graphContainer: ElementRef,
-    customization?: LineGraphCustomization
-  ) {
+  private lineGenerator: Line<LineGraphDataPoint> = line<LineGraphDataPoint>()
+    .x((d) => this.xScale(d.year))
+    .y((d) => this.yScale(d.value));
+
+  // -------------------------- INITIALIZATIONS --------------------------
+
+  constructor(private graphContainer: ElementRef, title: string, indicator: string) {
     this.width = 960 - this.margin.left - this.margin.right;
     this.height = 500 - this.margin.top - this.margin.bottom;
-    this.customization = customization || {
-      font: 'sans-serif',
-      lineColor: 'steelblue',
-      axisColor: 'black',
-      tickColor: 'black',
-    };
 
     this.createSvg();
-    this.initializeAxes();
+    this.xScale = scaleLinear().range([0, this.width]);
+    this.yScale = scaleLinear().range([this.height, 0]);
+    this.xAxis = axisBottom(this.xScale).tickFormat(format('d'));
+    this.yAxis = axisLeft(this.yScale);
     this.createAxes();
+    this.createLabels(title, 'Year', indicator);
   }
 
   private createSvg(): void {
-    this.svg = d3
-      .select(this.graphContainer.nativeElement)
+    this.svg = select(this.graphContainer.nativeElement)
       .append('svg')
       .attr('width', this.width + this.margin.left + this.margin.right)
       .attr('height', this.height + this.margin.top + this.margin.bottom)
       .append('g')
       .attr('transform', `translate(${this.margin.left},${this.margin.top})`);
-  }
-
-  private initializeAxes(): void {
-    this.setScales();
-
-    this.xAxis = d3.axisBottom(this.xScale);
-    this.yAxis = d3.axisLeft(this.yScale);
   }
 
   private createAxes(): void {
@@ -65,8 +72,6 @@ export class LineGraph {
       .call(this.xAxis);
 
     this.svg.append('g').attr('class', 'y-axis').call(this.yAxis);
-
-    this.createLabels('Poverty Rate', 'Year', 'Poverty Rate');
   }
 
   private createLabels(title: string, x: string, y: string): void {
@@ -90,77 +95,6 @@ export class LineGraph {
       .text(title);
   }
 
-  setData(data: LineGraphData[]): void {
-    const labels: string[] = [];
-
-    data.forEach((graph: LineGraphData) => {
-      // labels.push(graph.region);
-      labels.push(graph.country);
-      this.graphs.push(graph);
-
-      graph.indicators.forEach(
-        (indicator: { indicator: string; data: LineGraphDataPoint[] }) => {
-          this.updateData(indicator.data);
-          this.drawLine(indicator.data);
-        }
-      );
-    });
-    this.drawLegend(labels)
-  }
-
-  private updateDomain(data: LineGraphDataPoint[]): void {
-    this.xScale.domain(d3.extent(data, (d) => d.year) as [Date, Date]);
-    this.yScale.domain(d3.extent(data, (d) => d.value) as [number, number]);
-  }
-
-  private setScales(): void {
-    this.xScale = d3.scaleTime().range([0, this.width]);
-    this.yScale = d3.scaleLinear().range([this.height, 0]);
-
-    if (this.graphData.length > 0) {
-      this.updateDomain(this.graphData);
-    }
-  }
-
-  private drawLine(data: LineGraphDataPoint[]): void {
-    const lineGenerator = d3
-      .line<LineGraphDataPoint>()
-      .x((d) => this.xScale(d.year))
-      .y((d) => this.yScale(d.value));
-
-    this.svg
-      .append('path')
-      .datum(data)
-      .attr('class', 'line')
-      .attr('d', lineGenerator)
-      .style('fill', 'none')
-      .style('stroke', this.customization.lineColor)
-      .style('stroke-width', '2');
-  }
-
-  updateData(data: LineGraphDataPoint[]): void {
-    this.graphData = data;
-    this.updateDomain(data);
-
-    this.svg.select('.x-axis').transition().duration(750).call(this.xAxis);
-    this.svg.select('.y-axis').transition().duration(750).call(this.yAxis);
-  }
-
-  setCustomization(customization: LineGraphCustomization): void {
-    this.customization = customization;
-
-    this.svg.selectAll('text').style('font-family', this.customization.font);
-    this.svg.selectAll('.line').style('stroke', this.customization.lineColor);
-
-    this.svg
-      .selectAll('.x-axis, .y-axis')
-      .style('stroke', this.customization.axisColor);
-
-    this.svg
-      .selectAll('.x-axis .tick, .y-axis .tick')
-      .style('stroke', this.customization.tickColor);
-  }
-
   drawLegend(labels: string[]): void {
     const legend = this.svg
       .append('g')
@@ -177,7 +111,7 @@ export class LineGraph {
         .attr('y', (location += 20))
         .attr('width', 18)
         .attr('height', 18)
-        .style('fill', this.customization.lineColor);
+        .style('fill', this.colorScale(label));
 
       // draw text next to box
       legend
@@ -186,8 +120,86 @@ export class LineGraph {
         .attr('y', location)
         .attr('dy', '.35em')
         .style('text-anchor', 'start')
-        .style('font-family', this.customization.font)
+        .style('font-family', 'sans-serif')
         .text(label);
     }
+  }
+
+  // -------------------------- DATA HANDLING --------------------------
+
+  updateGraph(data: LineGraphDataPoint[], country: string): void {
+    this.updateDomain(data);
+    this.updateAxes();
+    this.drawLine(data, country);
+    // this.updateLines(data);
+    this.updateAxes();
+    this.addTooltip();
+  }
+
+  updateData(data: LineGraphData[]): void {
+    const labels: string[] = [];
+    const graphData: LineGraphDataPoint[] = [];
+
+    data.forEach((graph: LineGraphData) => {
+      // labels.push(graph.region);
+      labels.push(graph.country);
+      this.graphs.push(graph);
+      graph.indicators.forEach(
+        (indicator: { indicator: string; data: LineGraphDataPoint[] }) => {
+          graphData.push(...indicator.data);
+          this.updateGraph(indicator.data, graph.country);
+        }
+      );
+    });
+    
+    this.updateDomain(graphData);
+    this.drawLegend(labels);
+  }
+
+  private updateDomain(data: LineGraphDataPoint[]): void {
+    this.xScale.domain(extent(data, (d) => d.year) as [number, number]);
+    this.yScale.domain(extent(data, (d) => d.value) as [number, number]);
+  }
+
+  private drawLine(data: LineGraphDataPoint[], color: string): void {
+    this.svg
+      .append('path')
+      .datum(data)
+      .attr('class', 'line')
+      .attr('d', this.lineGenerator)
+      .style('fill', 'none')
+      .style('stroke', this.colorScale(color))
+      .style('stroke-width', '2');
+  }
+
+  private updateAxes(): void {
+    this.svg.select('.x-axis').transition().duration(750).call(this.xAxis);
+    this.svg.select('.y-axis').transition().duration(750).call(this.yAxis);
+  }
+
+  private addTooltip(): void {
+    const tooltip = select('body')
+      .append('div')
+      .attr('class', 'tooltip')
+      .style('position', 'absolute')
+      .style('display', 'none');
+    this.svg
+      .on('mousemove', (event: MouseEvent) => {
+        // Handle mousemove event: show tooltip with relevant data
+        const [x, y] = pointer(event);
+        const mouseXValue = this.xScale.invert(x);
+        const mouseYValue = this.yScale.invert(y);
+
+        tooltip
+          .style('display', 'block')
+          .style('left', `${event.pageX}px`)
+          .style('top', `${event.pageY}px`)
+          .html(`Country: ${event.target}
+          x: ${mouseXValue.toFixed(0)}<br/>y: ${mouseYValue.toFixed(2)}`);
+      })
+      .on('mouseout', () => {
+        // Hide tooltip when the mouse leaves the SVG area
+        tooltip.style('display', 'none');
+      });
   }
 }

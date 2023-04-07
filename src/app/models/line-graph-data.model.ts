@@ -1,5 +1,5 @@
 export interface LineGraphDataPoint {
-  year: Date;
+  year: number;
   value: number;
 }
 export interface LineGraphData {
@@ -11,10 +11,4 @@ export interface LineGraphData {
       data: LineGraphDataPoint[];
     }
   ];
-}
-export interface LineGraphCustomization {
-  font: string;
-  lineColor: string;
-  axisColor: string;
-  tickColor: string;
 }

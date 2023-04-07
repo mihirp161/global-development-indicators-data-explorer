@@ -23,10 +23,39 @@ export class GraphComponent implements OnInit {
       this.title = params.get('title') || 'poverty';
       this.mode = params.get('mode') || 'graph';
     });
-    this.lineGraph = new LineGraph(this.graphContainer);
+    const title = this.getGraphTitle(this.title);
+    const indicator = this.getGraphIndicator(this.title);
+    this.lineGraph = new LineGraph(this.graphContainer, title, indicator);
     this.queryDataService.queries.subscribe((data: LineGraphData[]) => {
-      this.lineGraph.setData(data);
+      this.lineGraph.updateData(data);
     });
   }
-
+  getGraphTitle(title: string): string {
+    switch (title) {
+      case 'poverty':
+        return 'Poverty';
+      case 'education':
+        return 'Education';
+      case 'health':
+        return 'Health';
+      case 'population':
+        return 'Population';
+      default:
+        return 'Poverty';
+    }
+  }
+  getGraphIndicator(title: string): string {
+    switch (title) {
+      case 'poverty':
+        return 'Poverty rate';
+      case 'education':
+        return 'Literacy rate';
+      case 'health':
+        return 'Life expectancy';
+      case 'population':
+        return 'Population';
+      default:
+        return 'Poverty rate';
+    }
+  }
 }

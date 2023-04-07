@@ -39,7 +39,7 @@ export class DataValidationService {
               indicator: indicator.indicatorName,
               data: indicator.data.map((d) => {
                 return {
-                  year: new Date(d.year, 0, 1),
+                  year: d.year,
                   value: d.value,
                 } as LineGraphDataPoint;
               }),
