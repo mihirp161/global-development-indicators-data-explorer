@@ -1,19 +1,19 @@
-import { Component, OnInit } from '@angular/core';
-import { HelloWorldService } from './hello-world.service';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
 })
-export class AppComponent implements OnInit {
-  title = 'GoAngular';
+export class AppComponent {
+  selectedTitle !: string;
+  selectedMode !: string;
 
-  constructor(private hw: HelloWorldService) {}
+  onTitleSelected(title: string) {
+    this.selectedTitle = title;
+  }
 
-  ngOnInit() {
-    this.hw.getTitle().subscribe((data) => (this.title = data.title));
-
-    console.log(this.title);
+  onModeChanged(mode: string) {
+    this.selectedMode = mode;
   }
 }

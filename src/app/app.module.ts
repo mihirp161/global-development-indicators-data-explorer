@@ -1,14 +1,30 @@
 import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgModule } from '@angular/core';
-
-import { AppComponent } from './app.component';
-import { HelloWorldService } from './hello-world.service';
 import { HttpClientModule } from '@angular/common/http';
 
+import { DataService } from './services/data.service';
+import { AppComponent } from './app.component';
+import { MaterialModule } from './material.module';
+import { QueryListComponent } from './query-list/query-list.component';
+
+import { AppRoutingModule } from './app-routing.module';
+import { ModeSwitchComponent } from './mode-switch/mode-switch.component';
+
 @NgModule({
-  declarations: [AppComponent],
-  imports: [BrowserModule, HttpClientModule],
-  providers: [HelloWorldService],
+  declarations: [
+    AppComponent,
+    QueryListComponent,
+    ModeSwitchComponent
+  ],
+  imports: [
+    BrowserModule,
+    HttpClientModule,
+    BrowserAnimationsModule,
+    AppRoutingModule,
+    MaterialModule
+  ],
+  providers: [DataService],
   bootstrap: [AppComponent],
 })
 export class AppModule {}
