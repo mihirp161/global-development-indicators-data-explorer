@@ -13,7 +13,7 @@ export class ApiService {
 
   constructor(private http: HttpClient) {}
 
-  getData(): Observable<any> {
+  fetchQueries(): Observable<any> {
     return this.http.get(this.apiUrl).pipe(
       catchError(() => {
         console.warn('API unavailable. Using local data instead.');
