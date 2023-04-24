@@ -1,144 +1,213 @@
-CREATE TABLE Region (  
-    regionID VARCHAR2(255) PRIMARY KEY NOT NULL,  
-    regionName VARCHAR2(255)  
-); 
- 
-CREATE TABLE Country (  
-    countryID VARCHAR2(255) PRIMARY KEY NOT NULL,  
-    regionID VARCHAR2(255) NOT NULL,  
-    countryName VARCHAR2(255),  
-    currencyUnit VARCHAR2(255)
-); 
- 
+
+CREATE TABLE Region (
+     regID VARCHAR2(10) PRIMARY KEY NOVALIDATE,
+     regionName VARCHAR2(80),
+     altRegionName VARCHAR(80)
+);
+
+
+CREATE TABLE Country (
+     cntryID VARCHAR2(10) PRIMARY KEY NOVALIDATE,
+     regID VARCHAR2(10),
+     countryName VARCHAR2(100),
+     countryName_1 VARCHAR2(100),
+     countryName_2 VARCHAR2(100),
+     countryName_3 VARCHAR2(100),
+     currencyUnit VARCHAR2(100),
+     debtReportStatus VARCHAR2(150),
+     incomeGroup VARCHAR2(100),
+     lendingGroup VARCHAR2(150) 
+);
+
 ALTER TABLE Country ADD CONSTRAINT FK_CountryREFRegion
-  FOREIGN KEY (regionID) REFERENCES Region(regionID)
+  FOREIGN KEY (regID) REFERENCES Region(regID)
   INITIALLY DEFERRED DEFERRABLE;
   
-CREATE TABLE DevelopmentIndicator (  
-    indicatorID VARCHAR2(255) PRIMARY KEY NOT NULL,
-    indicatorName VARCHAR2(255),  
-    topic VARCHAR2(255),  
-    unitsOfMeasure VARCHAR2(255)
-); 
- 
+CREATE TABLE DevelopmentIndicator (
+     indID VARCHAR2(255) ,
+     cntryID VARCHAR2(10),
+     year INTEGER,
+     indicatorValue FLOAT,
+     indicatorName VARCHAR2(255),
+     topic VARCHAR2(255),
+     unitsOfMeasure VARCHAR2(255),
+     relatedIndicator VARCHAR2(255),
+     periodicity VARCHAR2(255),
+     limitException VARCHAR2(1200),
+     develRelevance VARCHAR2(1200),
+     statsMethodology VARCHAR2(255), 
+     aggregateMethod VARCHAR2(255), 
+     population FLOAT
+);
+
+ALTER TABLE DevelopmentIndicator ADD CONSTRAINT FK_CountryREFDevelopmentIndicator
+  FOREIGN KEY (cntryID) REFERENCES Country(cntryID) 
+  INITIALLY DEFERRED DEFERRABLE;
+  
+  
 CREATE TABLE PovertyAndIncome (
-    indicatorID VARCHAR2(255) NOT NULL,  
-    countryID VARCHAR2(255) NOT NULL,  
-    year INTEGER NOT NULL,  
-    watts INTEGER, 
-    welfareType VARCHAR2(255), 
-    povertyLine FLOAT, 
-    povertySeverity VARCHAR2(255), 
-    mean FLOAT, 
-    decile1to9 FLOAT, 
-    mld VARCHAR2(255), 
-    purchasingPowerParities FLOAT, 
-    gdp FLOAT, 
-    giniIndex FLOAT, 
-    median FLOAT, 
-    povertyGap FLOAT, 
-    headCount INTEGER, 
-    PRIMARY KEY(indicatorID, countryID, year),
-    FOREIGN KEY (indicatorID) REFERENCES DevelopmentIndicator(indicatorID),
-    FOREIGN KEY (countryID) REFERENCES Country(countryID)
+     indID VARCHAR2(255),
+     cntryID VARCHAR2(10),
+     year INTEGER,
+     watts FLOAT,
+     welfareType VARCHAR2(100),---
+     povertyLine FLOAT,
+     povertySeverity FLOAT,
+     mean FLOAT,
+     decile1to9 VARCHAR2(225), 
+     decile1to9Value FLOAT, 
+     mld VARCHAR2(255),
+     purchasingPowerParities FLOAT, 
+     gdp FLOAT,
+     giniIndex FLOAT,
+     median FLOAT,
+     povertyGap FLOAT, 
+     headCount FLOAT--,
+     --gp4_key VARCHAR2(355),
+     --CONSTRAINT PK_CountryREFPovertyAndIncome PRIMARY KEY (indID, cntryID, year) --COMPUND KEY: TO DO
+     --CONSTRAINT PK_CountryREFPovertyAndIncome PRIMARY KEY (gp4_key)
 );
 
-CREATE TABLE PersonalOfficialAssistance ( 
-    indicatorID VARCHAR2(255) NOT NULL,  
-    countryID VARCHAR2(255) NOT NULL,  
-    year INTEGER NOT NULL,  
-    personalRemittancesReceived FLOAT, 
-    netAssistanceReceived FLOAT, 
-    immigrationStockShare_PercOfPop VARCHAR2(255), 
-    numberOfImmigrants INTEGER,
-    PRIMARY KEY(indicatorID, countryID, year)
-);
+ALTER TABLE PovertyAndIncome ADD CONSTRAINT FK_CountryREFPovertyAndIncome
+  FOREIGN KEY (cntryID) REFERENCES Country(cntryID) 
+  INITIALLY DEFERRED DEFERRABLE;
  
-CREATE TABLE MigrationAndRefugees ( 
-    indicatorID VARCHAR2(255) NOT NULL,  
-    countryID VARCHAR2(255) NOT NULL,  
-    year INTEGER NOT NULL,  
-    remittance FLOAT, 
-    typeOfMigrants VARCHAR2(255), 
-    PRIMARY KEY(indicatorID, countryID, year)
+
+ 
+ CREATE TABLE PersonalOfficialAssistance (
+     indID VARCHAR2(255),
+     cntryID VARCHAR2(10),
+     year INTEGER,
+     personalRemittancesReceived FLOAT,
+     netAssistanceReceived FLOAT,
+     immigrationStockShareyPercOfPop VARCHAR2(255),
+     numberOfImmigrants INTEGER
+);
+
+ALTER TABLE PersonalOfficialAssistance ADD CONSTRAINT FK_CountryREFPersonalOfficialAssistance
+  FOREIGN KEY (cntryID) REFERENCES Country(cntryID) 
+  INITIALLY DEFERRED DEFERRABLE;
+  
+  
+CREATE TABLE MigrationAndRefugees (
+     indID VARCHAR2(255),
+     cntryID VARCHAR2(10),
+     year INTEGER,
+     remittancePercentOfGDP FLOAT,
+     typeOfMigrants VARCHAR2(255),
+     MigrantValue FLOAT
+);
+
+
+ALTER TABLE MigrationAndRefugees ADD CONSTRAINT FK_CountryREFMigrationAndRefugees
+  FOREIGN KEY (cntryID) REFERENCES Country(cntryID) 
+  INITIALLY DEFERRED DEFERRABLE;
+
+
+CREATE TABLE ForeignAid (
+     indID VARCHAR2(255),
+     cntryID VARCHAR2(10),
+     year INTEGER,
+     aidGivenPercentOfGNI FLOAT, 
+     aidReceivedTotalUSDollars FLOAT, 
+     aidReceivedPerPersonUSDollars FLOAT,
+     aidGivenUSDollars FLOAT,  
+     aidGivenPerPersonUSDollars FLOAT,
+     aidReceivedPercentOfGNI FLOAT  
+ );
+
+ALTER TABLE ForeignAid ADD CONSTRAINT FK_CountryREFForeignAid
+  FOREIGN KEY (cntryID) REFERENCES Country(cntryID) 
+  INITIALLY DEFERRED DEFERRABLE;
+  
+  
+CREATE TABLE MilitaryExpenditure (
+     indID VARCHAR2(255),
+     cntryID VARCHAR2(10),
+     year INTEGER,
+     totalMilitaryExpenditure INTEGER,
+     armedForcesPersonnelPercentTotalLaborForce FLOAT,
+     militaryExpenditurePerCapita FLOAT,
+     armedForcesSharePopulation FLOAT,
+     militaryExpenditureShareGDP FLOAT,
+     armedForcesPersonnel INTEGER
+);
+
+--ALTER TABLE MilitaryExpenditure ADD CONSTRAINT FK_CountryREFMilitaryExpenditure
+ -- FOREIGN KEY (cntryID) REFERENCES Country(cntryID) 
+ -- INITIALLY DEFERRED DEFERRABLE;
+  
+
+
+CREATE TABLE SafeWaterAccess (
+     indID VARCHAR2(255),
+     cntryID VARCHAR2(10),
+     year INTEGER,
+     typeOfDeaths VARCHAR2(255),
+     --sex CHAR, -- Not present, looked into source data, but numbers are for both genders/sex
+     ageGroup VARCHAR2(255),
+     totalDeaths FLOAT -- added a value column
+     --riskFactor VARCHAR2(255) -- riskFactor should go under the TypeOfDeaths
+);
+
+--ALTER TABLE SafeWaterAccess ADD CONSTRAINT FK_CountryREFSafeWaterAccess
+ -- FOREIGN KEY (cntryID) REFERENCES Country(cntryID) 
+--  INITIALLY DEFERRED DEFERRABLE;
+  
+  
+
+CREATE TABLE MentalHealthAndLiteracy (
+     indID VARCHAR2(255),
+      cntryID VARCHAR2(10),
+     year INTEGER,
+     suicideRates FLOAT,
+     literacyRateInYouthTotal FLOAT,
+     literacyRateAdult FLOAT,
+     shareSchizophernia FLOAT,
+     shareAnxietyDisorder FLOAT,
+     shareDepression FLOAT, 
+     shareBipolarDisorder FLOAT,
+     shareSubstanceDisorder FLOAT,
+     shareMentalDisorder FLOAT
+);
+
+ALTER TABLE MentalHealthAndLiteracy ADD CONSTRAINT FK_CountryREFMentalHealthAndLiteracy
+  FOREIGN KEY (cntryID) REFERENCES Country(cntryID) 
+  INITIALLY DEFERRED DEFERRABLE;
+  
+  
+
+CREATE TABLE Vaccination (
+     indID VARCHAR2(255),
+     cntryID VARCHAR2(10),
+     year INTEGER,
+     typesOfVaccineCoverage VARCHAR2(255),
+     numNursesAndCMSPer1kPpl NUMBER,
+     percImmunized FLOAT,
+     sharePplNeutralVaccAreSafe FLOAT,
+     sharePplAgreeVaccAreSafe FLOAT,
+     --childhoodVaccinePolicy VARCHAR2(255), -- Only 2019 is present, creates outliers and unuseful
+     trusdtInMedProfessional FLOAT,
+     sharePplDisagreeVaccAreSafe FLOAT
+);
+
+--ALTER TABLE Vaccination ADD CONSTRAINT FK_CountryREFVaccination
+  --FOREIGN KEY (cntryID) REFERENCES Country(cntryID) 
+ -- INITIALLY DEFERRED DEFERRABLE;
+  
+
+
+CREATE TABLE WorkingHours (
+     indID VARCHAR2(255),
+      cntryID VARCHAR2(10),
+     year INTEGER,
+     prodOutputPerHrsWorked FLOAT,
+     annualWorkHrsWorker FLOAT,
+     gdpPerCapita FLOAT,
+     avgAnnuWorkHrsPerWorker FLOAT
 ); 
- 
-CREATE TABLE ForeignAid ( 
-    indicatorID VARCHAR2(255) NOT NULL,  
-    countryID VARCHAR2(255) NOT NULL,  
-    year INTEGER NOT NULL,  
-    aidGiven_PercOfGNI FLOAT, 
-    aidReceived_TotalUSDollars FLOAT, 
-    aidReceived_PersonUSDollars FLOAT, 
-    aidGiven_USDollars FLOAT, 
-    aidGiven_PersonUSDollars FLOAT, 
-    aidReceived_PercofGNI FLOAT, 
-    PRIMARY KEY(indicatorID, countryID, year)
-);
 
-CREATE TABLE MilitaryExpenditure ( 
-    indicatorID VARCHAR2(255) NOT NULL,  
-    countryID VARCHAR2(255) NOT NULL,  
-    year INTEGER NOT NULL,  
-    totalMilitaryExpenditure INTEGER, 
-    armedForcesPersonnel_PercTotalLaborForce FLOAT, 
-    militaryExpenditurePerCapita FLOAT, 
-    armedForcesSharePop FLOAT, 
-    militaryExpenditureGdp FLOAT, 
-    armedForcesPersonnel INTEGER, 
-    PRIMARY KEY(indicatorID, countryID, year)
-);
- 
-CREATE TABLE SafeWaterAccess ( 
-    indicatorID VARCHAR2(255) NOT NULL,  
-    countryID VARCHAR2(255) NOT NULL,  
-    year INTEGER NOT NULL,  
-    TypeOfDeaths VARCHAR2(255), 
-    sex CHAR, 
-    ageGroup VARCHAR2(255), 
-    riskFactor VARCHAR2(255), 
-    PRIMARY KEY(indicatorID, countryID, year)
-);
- 
-CREATE TABLE MentalHealthAndLiteracy ( 
-    indicatorID VARCHAR2(255) NOT NULL,  
-    countryID VARCHAR2(255) NOT NULL,  
-    year INTEGER NOT NULL,  
-    suicideRates FLOAT, 
-    literacyRateInYouthTotal FLOAT, 
-    literacyRateAdult FLOAT, 
-    shareSchizophrenia FLOAT, 
-    shareAnxietyDisorder FLOAT, 
-    shareDepression FLOAT, 
-    shareBipolarDisorder FLOAT, 
-    shareSubstanceDisorder FLOAT, 
-    shareMentalDisorder FLOAT, 
-    PRIMARY KEY(indicatorID, countryID, year)
-);
 
-CREATE TABLE Vaccination ( 
-    indicatorID VARCHAR2(255) NOT NULL,  
-    countryID VARCHAR2(255) NOT NULL,  
-    year INTEGER NOT NULL,  
-    typesOfVaccineCoverage VARCHAR2(255), 
-    numNursesAndCMSPer1kPpl NUMBER,
-    population INTEGER, 
-    percImmunized FLOAT, 
-    sharePplNeutralVaccAreSafe FLOAT, 
-    sharePplAgreeVaccAreSafe FLOAT, 
-    childhoodVaccinePolicy VARCHAR2(255), 
-    trusdtInMedProfessional FLOAT, 
-    sharePplDisagreeVaccAreSafe FLOAT, 
-    PRIMARY KEY(indicatorID, countryID, year)
-);
- 
-CREATE TABLE WorkingHours ( 
-    indicatorID VARCHAR2(255) NOT NULL,  
-    countryID VARCHAR2(255) NOT NULL,  
-    year INTEGER NOT NULL,  
-    prodOutputPerHrsWorked FLOAT, 
-    annualWorkHrsWorker FLOAT, 
-    gdpPerCapita FLOAT, 
-    avgAnnuWorkHrsPerWorking FLOAT, 
-    PRIMARY KEY(indicatorID, countryID, year)
-);
+--ALTER TABLE WorkingHours ADD CONSTRAINT FK_CountryREFWorkingHours
+  --FOREIGN KEY (cntryID) REFERENCES Country(cntryID) 
+ -- INITIALLY DEFERRED DEFERRABLE;
