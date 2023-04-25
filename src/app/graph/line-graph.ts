@@ -96,75 +96,42 @@ export class LineGraph {
       .text(title);
   }
 
-  drawLegend(labels: string[]): void {
-    const legend = this.svg
-      .append('g')
-      .attr('class', 'legend')
-      .attr('transform', `translate(${this.width - 100}, 0)`);
-
-    let location = 0;
-
-    for (let label of labels) {
-      // draw box labelling line color
-      legend
-        .append('rect')
-        .attr('x', 0)
-        .attr('y', (location += 20))
-        .attr('width', 18)
-        .attr('height', 18)
-        .style('fill', this.colorScale(label));
-
-      // draw text next to box
-      legend
-        .append('text')
-        .attr('x', 24)
-        .attr('y', location)
-        .attr('dy', '.35em')
-        .style('text-anchor', 'start')
-        .style('font-family', 'sans-serif')
-        .text(label);
-    }
-  }
 
   // -------------------------- DATA HANDLING --------------------------
 
   updateGraph(data: LineGraphDataPoint[], country: string): void {
-    // console.log(country);
-    // console.table(data);
     this.updateDomain(data);
     this.updateAxes();
     this.drawLine(data, country);
-    // this.updateLines(data);
-    this.updateAxes();
     this.addTooltip();
   }
-
   updateData(data: LineGraphData[]): void {
-    // console.table(data);
     const labels: string[] = [];
     const graphData: LineGraphDataPoint[] = [];
-
+  
     data.forEach((graph: LineGraphData) => {
-      // labels.push(graph.region);
       labels.push(graph.country);
       this.graphs.push(graph);
       graph.indicators.forEach(
         (indicator: { indicator: string; data: LineGraphDataPoint[] }) => {
           graphData.push(...indicator.data);
-          this.updateGraph(indicator.data, graph.country);
+          // Pass the complete graphData array to updateGraph
+          this.updateGraph(graphData, graph.country);
         }
       );
     });
-    
+  
     this.updateDomain(graphData);
-    // this.drawLegend(labels);
   }
-
+  
   private updateDomain(data: LineGraphDataPoint[]): void {
-    this.xScale.domain(extent(data, (d) => d.year) as [number, number]);
-    this.yScale.domain(extent(data, (d) => d.value) as [number, number]);
+    // Check if data is not empty before setting the domain
+    if (data.length > 0) {
+      this.xScale.domain(extent(data, (d) => d.year) as [number, number]);
+      this.yScale.domain(extent(data, (d) => d.value) as [number, number]);
+    }
   }
-
+  
   private drawLine(data: LineGraphDataPoint[], color: string): void {
     this.svg
       .append('path')

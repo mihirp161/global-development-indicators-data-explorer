@@ -90,14 +90,15 @@ SELECT R.regionName AS region,
        DI.indicatorName AS indicator,
        DI.topic AS topic,
        DI.unitsOfMeasure AS units,
-       WH.year, 
+       WH.year AS year, 
        AVG(WH.annualWorkHrsWorker) AS value
 FROM Region R
 JOIN Country C ON R.regID = C.regID
 JOIN WorkingHours WH ON C.cntryID = WH.cntryID
 JOIN DevelopmentIndicator DI ON WH.indId = DI.indId AND WH.cntryID = DI.cntryID AND WH.year = DI.year
+WHERE WH.ANNUALWORKHRSWORKER IS NOT NULL AND WH.ANNUALWORKHRSWORKER > 0
 GROUP BY C.countryName, R.regionName, DI.indicatorName, DI.topic, DI.unitsOfMeasure, WH.year
-ORDER BY AVG(WH.annualWorkHrsWorker) DESC;
+ORDER BY region, country, year;
 
 
 

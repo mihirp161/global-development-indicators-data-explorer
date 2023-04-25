@@ -3,7 +3,7 @@ import { LineGraph } from '../graph/line-graph';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { QueryDataService } from '../services/query-data.service';
 import { LineGraphData } from '../models/line-graph-data.model';
-import {QueryTitle, queryTitles} from '../models/title.model';
+import { QueryTitle, queryTitles } from '../models/title.model';
 
 @Component({
   selector: 'app-graph',
@@ -16,31 +16,40 @@ export class GraphComponent implements OnInit {
 
   title!: string;
 
-  
   constructor(private queryDataService: QueryDataService, private route: ActivatedRoute) {
-    // inject title into QueryDataService
     this.route.paramMap.subscribe((params: ParamMap) => {
-      this.title = params.get('title') || 'workHours';
-      this.queryDataService.loadQuery(this.title);
-    }
-    );
-    
+      this.updateTitle(params);
+    });
   }
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params: ParamMap) => {
-      this.title = params.get('title') || 'workHours';
+      this.updateTitle(params);
+      this.queryDataService.loadQuery(this.title);
     });
-    const title = this.getGraphTitle(this.title);
-    const indicator = this.getGraphIndicator(this.title);
-    this.lineGraph = new LineGraph(this.graphContainer, title, indicator);
     this.queryDataService.queries.subscribe((data: LineGraphData[]) => {
+      this.initializeLineGraph();
       this.lineGraph.updateData(data);
     });
   }
+
+  updateTitle(params: ParamMap): void {
+    this.title = params.get('title') || 'workHours';
+  }
+
+  initializeLineGraph(): void {
+    // Remove the previous graph if it exists.
+    this.graphContainer.nativeElement.innerHTML = '';
+    
+    const graphTitle = this.getGraphTitle(this.title);
+    const indicator = this.getGraphIndicator(this.title);
+    this.lineGraph = new LineGraph(this.graphContainer, graphTitle, indicator);
+  }
+
   getGraphTitle(id: string): string {
     return queryTitles.find((queryTitle: QueryTitle) => queryTitle.id === id)?.title || '';
   }
+
   getGraphIndicator(id: string): string {
     return queryTitles.find((queryTitle: QueryTitle) => queryTitle.id === id)?.indicator || '';
   }
