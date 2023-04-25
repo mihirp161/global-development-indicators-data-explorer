@@ -1,12 +1,16 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { GraphComponent } from './graph/graph.component';
-import { MapComponent } from './map/map.component';
+import { WelcomeComponent } from './welcome/welcome.component';
+import { ContactComponent } from './contact/contact.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'workHours/graph', pathMatch: 'full'},
-  { path: ':title/graph', component: GraphComponent },
-  { path: ':title/map', component: MapComponent },
+  { path: '', redirectTo: 'welcome', pathMatch: 'full'},
+  { path: 'welcome', component: WelcomeComponent},{
+    path: 'contact',
+    component: ContactComponent
+  },
+  { path: 'queries/:title', component: GraphComponent },
 ];
 
 @NgModule({

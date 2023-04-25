@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-root',
@@ -7,13 +7,8 @@ import { Component, Input } from '@angular/core';
 })
 export class AppComponent {
   selectedTitle !: string;
-  selectedMode !: string;
 
   onTitleSelected(title: string) {
     this.selectedTitle = title;
-  }
-
-  onModeChanged(mode: string) {
-    this.selectedMode = mode;
   }
 }

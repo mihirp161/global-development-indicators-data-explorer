@@ -1,0 +1,19 @@
+#navbar {
+    justify-content: space-between;
+    align-items: center;
+    background: lightcoral;
+    td {
+        text-align: center;
+    }
+}
+
+header {
+    display: flex!important;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .title {
+    margin: auto 0 auto 0;
+  }

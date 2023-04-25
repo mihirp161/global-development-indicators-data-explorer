@@ -1,24 +1,17 @@
-.container {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
+
+app-header, app-footer {
   width: 100%;
-  height: 100%;
-  align-items: center;
 }
-
-mat-toolbar {
-  flex: 0 0 auto;
-  justify-content: space-between;
-}
-app-graph,
-app-map {
+app-graph{
   flex: 1 1 auto;
 }
-
-#display {
-  flex: 1 1 auto;
-  width: 75%;
-  height: 75%;
-  margin: 1vw;
+#display{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    align-items: stretch;
+    justify-content: flex-start;
+    align-content: stretch;
+    flex-wrap: wrap;
 }

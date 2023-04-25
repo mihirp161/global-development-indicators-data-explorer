@@ -9,15 +9,17 @@ import { MaterialModule } from './material.module';
 import { QueryListComponent } from './query-list/query-list.component';
 
 import { AppRoutingModule } from './app-routing.module';
-import { ModeSwitchComponent } from './mode-switch/mode-switch.component';
 import { TuplesButtonComponent } from './tuples-button/tuples-button.component';
+import { HeaderComponent } from './header/header.component';
+import { FooterComponent } from './footer/footer.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     QueryListComponent,
-    ModeSwitchComponent,
-    TuplesButtonComponent
+    TuplesButtonComponent,
+    HeaderComponent,
+    FooterComponent,
   ],
   imports: [
     BrowserModule,

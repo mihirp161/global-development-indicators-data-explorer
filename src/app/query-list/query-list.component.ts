@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -8,7 +8,6 @@ import { Router } from '@angular/router';
 })
 export class QueryListComponent implements OnInit {
   queryTitles = ['workHours', 'poverty', 'literacy', 'vaccination'];
-  @Input() selectedMode !: string;
   @Output() titleSelected = new EventEmitter<string>();
 
   constructor(private router: Router) {}
@@ -17,6 +16,6 @@ export class QueryListComponent implements OnInit {
 
   onTitleSelect(title: string) {
     this.titleSelected.emit(title);
-    this.router.navigate(['/', title, this.selectedMode || "graph"]);
+    this.router.navigate(['/queries/', title]);
   }
 }

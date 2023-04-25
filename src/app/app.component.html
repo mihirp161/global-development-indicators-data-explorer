@@ -1,17 +1,7 @@
-<div class="container">
-  <mat-toolbar>
-    Global Development Trends
-    <app-mode-switch
-      [selectedTitle]="selectedTitle"
-      (modeChanged)="onModeChanged($event)"
-    ></app-mode-switch>
-    <app-query-list 
-      [selectedMode]="selectedMode"
-      (titleSelected)="onTitleSelected($event)"
-    ></app-query-list>
- 
-  </mat-toolbar>
+<div class="container-flex">
+  <app-header></app-header>
   <main id="display">
     <router-outlet></router-outlet>
   </main>
+  <app-footer></app-footer>
 </div>
