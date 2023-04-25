@@ -13,7 +13,7 @@ class QueryData(Resource):
         print(f"Querying data for {id}")
         if id not in ['poverty', 'assistance', 'migration', 'aid', 'military', 'water', 'literacy', 'vaccination', 'workHours', 'numTuples', 'totalNumTuples', 'immigrants']:
             return jsonify({"error": "Invalid ID"})
-        response = DataService.fetch_data(id, 'graph')
+        response = DataService.fetch_data(id)
         return jsonify(response)
 
 class Queries(Resource):

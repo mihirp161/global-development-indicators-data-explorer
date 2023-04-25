@@ -1,5 +1,7 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { Router } from '@angular/router';
+import { QueryTitle, queryTitles } from '../models/title.model';
+
 
 @Component({
   selector: 'app-query-list',
@@ -10,7 +12,9 @@ export class QueryListComponent implements OnInit {
   queryTitles = ['workHours', 'poverty', 'literacy', 'vaccination'];
   @Output() titleSelected = new EventEmitter<string>();
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) {
+    this.queryTitles = queryTitles.map((title: QueryTitle) => title.id);
+  }
 
   ngOnInit() {}
 

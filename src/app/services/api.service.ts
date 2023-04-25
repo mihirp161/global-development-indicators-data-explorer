@@ -15,10 +15,13 @@ export class ApiService {
   constructor(private http: HttpClient) {}
 
   fetchNumTuples(): Observable<any> {
-    return this.http.get(this.apiUrl + '/num_tuples').pipe(
+    return this.http.get(this.apiUrl + '/totalNumTuples').pipe(
+      tap((data) => {
+        console.info('Data retrieved successfully.');
+      }),
       catchError(() => {
         console.warn('API unavailable. Check your connection to the VPN.');
-        return this.http.get(this.fallbackDataPath + 'mock_data.json');
+        return this.http.get(this.fallbackDataPath + 'mock_num.json');
       })
     );
   }

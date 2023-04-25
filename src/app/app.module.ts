@@ -10,6 +10,7 @@ import { QueryListComponent } from './query-list/query-list.component';
 
 import { AppRoutingModule } from './app-routing.module';
 import { TuplesButtonComponent } from './tuples-button/tuples-button.component';
+import { NumTuplesComponent } from './tuples-button/tuples-button.component';
 import { HeaderComponent } from './header/header.component';
 import { FooterComponent } from './footer/footer.component';
 
@@ -20,6 +21,7 @@ import { FooterComponent } from './footer/footer.component';
     TuplesButtonComponent,
     HeaderComponent,
     FooterComponent,
+    NumTuplesComponent,
   ],
   imports: [
     BrowserModule,
