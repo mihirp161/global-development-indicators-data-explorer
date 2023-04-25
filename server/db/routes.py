@@ -1,21 +1,21 @@
-from flask import jsonify
+from flask import Flask, jsonify
 from flask_restful import Api, Resource
-
 
 def setup_routes(app, data_service):
     global DataService
     DataService = data_service
-    api = Api(app, "/api")
-    api.add_resource(PovertyData, '/poverty/<type>')
-    api.add_resource(Test, '/test')
+    api = Api(app)
+    api.add_resource(QueryData, '/queries/<string:id>')
+    api.add_resource(Queries, '/queries')
 
-class PovertyData(Resource):
-    def get(self, type):
-        response = DataService.fetch_data("poverty", type)
+class QueryData(Resource):
+    def get(self, id):
+        if id not in ['poverty', 'assistance', 'migration', 'aid', 'military', 'water', 'literacy', 'vaccination', 'workHours', 'numTuples', 'totalNumTuples', 'immigrants']:
+            return jsonify({"error": "Invalid ID"})
+        response = DataService.fetch_data(id, 'graph')
         return jsonify(response)
 
-class Test(Resource):
+class Queries(Resource):
     def get(self):
-        response = DataService.fetch_data("test", "test")
+        response = DataService.test_connection()
         return jsonify(response)
-    

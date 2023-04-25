@@ -1,8 +1,8 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { LineGraph } from '../graph/line-graph';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { QueryResultData } from '../models/query-result.model';
-import {ApiService} from '../services/api.service';
+import { QueryDataService } from '../services/query-data.service';
+import { LineGraphData } from '../models/line-graph-data.model';
 
 @Component({
   selector: 'app-graph',
@@ -16,22 +16,63 @@ export class GraphComponent implements OnInit {
   title!: string;
   mode!: string;
 
-  constructor(private apiService: ApiService, private route: ActivatedRoute) {}
+  
+  constructor(private queryDataService: QueryDataService, private route: ActivatedRoute) {
+    // inject title into QueryDataService
+    this.route.paramMap.subscribe((params: ParamMap) => {
+      this.title = params.get('title') || 'workHours';
+      this.mode = params.get('mode') || 'graph';
+      this.queryDataService.loadQuery(this.title);
+    }
+    );
+    
+  }
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params: ParamMap) => {
-      this.title = params.get('title') || 'poverty';
+      this.title = params.get('title') || 'workHours';
       this.mode = params.get('mode') || 'graph';
     });
-    this.lineGraph = new LineGraph(this.graphContainer);
-    this.apiService.getData().subscribe((data: QueryResultData) => {
-      this.lineGraph.setData(data);
+    const title = this.getGraphTitle(this.title);
+    const indicator = this.getGraphIndicator(this.title);
+    this.lineGraph = new LineGraph(this.graphContainer, title, indicator);
+    this.queryDataService.queries.subscribe((data: LineGraphData[]) => {
+      this.lineGraph.updateData(data);
+    // this.lineGraph = new LineGraph(this.graphContainer);
+    // this.apiService.fetchData().subscribe((data: QueryResultData) => {
+    //   this.lineGraph.setData(data);
     });
   }
-
-  // private fetchData(): void {
-  //   this.dataService.getPovertyData("graph").subscribe((data: { count: number, year: number }[]) => {
-  //     this.lineGraph.setData(data);
-  //   });
-  // }
+  getGraphTitle(title: string): string {
+    switch (title) {
+      case 'poverty':
+        return 'Poverty';
+      case 'education':
+        return 'Education';
+      case 'health':
+        return 'Health';
+      case 'population':
+        return 'Population';
+      case 'workHours':
+        return 'Work hours';
+      default:
+        return 'Poverty';
+    }
+  }
+  getGraphIndicator(title: string): string {
+    switch (title) {
+      case 'poverty':
+        return 'Poverty rate';
+      case 'education':
+        return 'Literacy rate';
+      case 'health':
+        return 'Life expectancy';
+      case 'population':
+        return 'Population';
+      case 'workHours':
+        return 'Work hours';
+      default:
+        return 'Poverty rate';
+    }
+  }
 }
