@@ -6,10 +6,16 @@ def setup_routes(app, data_service):
     DataService = data_service
     api = Api(app)
     api.add_resource(QueryData, '/queries/<string:id>')
+    api.add_resource(Queries, '/queries')
 
 class QueryData(Resource):
     def get(self, id):
         if id not in ['poverty', 'assistance', 'migration', 'aid', 'military', 'water', 'literacy', 'vaccination', 'workHours', 'numTuples', 'totalNumTuples', 'immigrants']:
             return jsonify({"error": "Invalid ID"})
         response = DataService.fetch_data(id, 'graph')
+        return jsonify(response)
+
+class Queries(Resource):
+    def get(self):
+        response = DataService.test_connection()
         return jsonify(response)

@@ -1,9 +1,5 @@
 import { Injectable } from '@angular/core';
 import {
-  QueryResult,
-  Region,
-} from '../models/query-result.model';
-import {
   LineGraphData,
   LineGraphDataPoint,
 } from '../models/line-graph-data.model';
@@ -12,43 +8,55 @@ import {
   providedIn: 'root',
 })
 export class DataValidationService {
-  throwError(message: string, data: string): void {
-    console.error(message);
-    console.error(data);
-  }
+  constructor() {}
 
-  validateQueryData(queryData: QueryResult): LineGraphData[] {
-    const validatedQueries: QueryResult[] = [];
-    const graphs: LineGraphData[] = [];
+  // Convert the input data format to the output data format
+  public validateQueryData(inputData: any): LineGraphData[] {
+    const outputDataMap: Map<string, LineGraphData> = new Map();
 
-    if (!queryData) {
-      this.throwError('No data provided', JSON.stringify(queryData));
-      if (!Array.isArray(queryData)) {
-        this.throwError('Invalid data format', JSON.stringify(queryData));
-        throw new Error('Invalid data format');
+    inputData.forEach((item: any) => {
+      const value: number = item[6] as number;
+
+      if (value === null || value === undefined || value === 0) return;
+      
+      const year: number = item[5] as number;
+      const region: string = item[0] as string;
+      const country: string = item[1] as string;
+      const indicator: string = item[2] as string;
+
+      const key = `${country}`;
+      let lineGraphData = outputDataMap.get(key) as LineGraphData;
+
+      if (!lineGraphData) {
+        lineGraphData = {
+          region,
+          country,
+          indicators: [
+            {
+              indicator,
+              data: [
+                {
+                  year,
+                  value,
+                }
+              ],
+            },
+          ],
+        };
+        outputDataMap.set(key, lineGraphData);
       }
-    }
 
-    queryData.regions.forEach((region: Region) => {
-      for (let country of region.countries) {
-        for (let indicator of country.indicators) {
-          graphs.push({
-            region: region.regionName,
-            country: country.countryName,
-            indicators: [{
-              indicator: indicator.indicatorName,
-              data: indicator.data.map((d) => {
-                return {
-                  year: d.year,
-                  value: d.value,
-                } as LineGraphDataPoint;
-              }),
-            }],
-          });
-        }
-      }
+      lineGraphData.indicators[0].data.push({
+        year,
+        value,
+      });
     });
-
-    return graphs;
+    // sort array by year
+    outputDataMap.forEach((value: LineGraphData) => {
+      value.indicators[0].data.sort((a: LineGraphDataPoint, b: LineGraphDataPoint) => {
+        return a.year - b.year;
+      });
+    })
+    return Array.from(outputDataMap.values());
   }
 }

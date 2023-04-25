@@ -16,11 +16,21 @@ export class GraphComponent implements OnInit {
   title!: string;
   mode!: string;
 
-  constructor(private queryDataService: QueryDataService, private route: ActivatedRoute) {}
+  
+  constructor(private queryDataService: QueryDataService, private route: ActivatedRoute) {
+    // inject title into QueryDataService
+    this.route.paramMap.subscribe((params: ParamMap) => {
+      this.title = params.get('title') || 'workHours';
+      this.mode = params.get('mode') || 'graph';
+      this.queryDataService.loadQuery(this.title);
+    }
+    );
+    
+  }
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params: ParamMap) => {
-      this.title = params.get('title') || 'poverty';
+      this.title = params.get('title') || 'workHours';
       this.mode = params.get('mode') || 'graph';
     });
     const title = this.getGraphTitle(this.title);
@@ -28,6 +38,9 @@ export class GraphComponent implements OnInit {
     this.lineGraph = new LineGraph(this.graphContainer, title, indicator);
     this.queryDataService.queries.subscribe((data: LineGraphData[]) => {
       this.lineGraph.updateData(data);
+    // this.lineGraph = new LineGraph(this.graphContainer);
+    // this.apiService.fetchData().subscribe((data: QueryResultData) => {
+    //   this.lineGraph.setData(data);
     });
   }
   getGraphTitle(title: string): string {
@@ -40,6 +53,8 @@ export class GraphComponent implements OnInit {
         return 'Health';
       case 'population':
         return 'Population';
+      case 'workHours':
+        return 'Work hours';
       default:
         return 'Poverty';
     }
@@ -54,6 +69,8 @@ export class GraphComponent implements OnInit {
         return 'Life expectancy';
       case 'population':
         return 'Population';
+      case 'workHours':
+        return 'Work hours';
       default:
         return 'Poverty rate';
     }

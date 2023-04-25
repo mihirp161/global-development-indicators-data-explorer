@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { GeoJsonData } from '../models/geojson-data.model';
+import { QueryResult } from '../models/query-result.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class DataService {
-  private baseUrl = 'http://localhost:4201/api';
+  private baseUrl = 'http://localhost:4201/queries';
 
   constructor(private http: HttpClient) {}
 
@@ -24,5 +25,8 @@ export class DataService {
   getGeoJsonData(): Observable<GeoJsonData> {
     const dataUrl = "assets/data/countries.geojson"
     return this.http.get<GeoJsonData>(dataUrl);
+  }
+  getQueryData(query: string): Observable<QueryResult[]> {
+    return this.http.get<QueryResult[]>(`${this.baseUrl}/${query}`);
   }
 }

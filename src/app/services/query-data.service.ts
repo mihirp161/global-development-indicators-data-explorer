@@ -13,16 +13,14 @@ export class QueryDataService {
   constructor(
     private apiService: ApiService,
     private dataValidationService: DataValidationService
-  ) {
-    this.loadQueries();
-  }
+  ) { }
 
   get queries() {
     return this._queries.asObservable();
   }
 
-  loadQueries() {
-    this.apiService.fetchQueries().subscribe((data) => {
+  loadQuery(queryName: string) {
+    this.apiService.fetchQueryData(queryName).subscribe((data) => {
       const validatedGraphs = this.dataValidationService.validateQueryData(data);
       this._queries.next(validatedGraphs);
     });

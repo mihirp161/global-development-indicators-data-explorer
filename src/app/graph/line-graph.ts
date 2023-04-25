@@ -128,6 +128,8 @@ export class LineGraph {
   // -------------------------- DATA HANDLING --------------------------
 
   updateGraph(data: LineGraphDataPoint[], country: string): void {
+    // console.log(country);
+    // console.table(data);
     this.updateDomain(data);
     this.updateAxes();
     this.drawLine(data, country);
@@ -137,6 +139,7 @@ export class LineGraph {
   }
 
   updateData(data: LineGraphData[]): void {
+    // console.table(data);
     const labels: string[] = [];
     const graphData: LineGraphDataPoint[] = [];
 
@@ -153,7 +156,7 @@ export class LineGraph {
     });
     
     this.updateDomain(graphData);
-    this.drawLegend(labels);
+    // this.drawLegend(labels);
   }
 
   private updateDomain(data: LineGraphDataPoint[]): void {
@@ -166,6 +169,7 @@ export class LineGraph {
       .append('path')
       .datum(data)
       .attr('class', 'line')
+      .attr('id', color)
       .attr('d', this.lineGenerator)
       .style('fill', 'none')
       .style('stroke', this.colorScale(color))
@@ -180,21 +184,33 @@ export class LineGraph {
   private addTooltip(): void {
     const tooltip = select('body')
       .append('div')
-      .attr('class', 'tooltip')
-      .style('position', 'absolute')
-      .style('display', 'none');
+      .style("position", "absolute")
+      .style("z-index", "10")
+      .style("display", "none")
+      .style("background", "#fff")
+
     this.svg
-      .on('mousemove', (event: MouseEvent) => {
+      .on('mouseover', (event: MouseEvent) => {
         // Handle mousemove event: show tooltip with relevant data
         const [x, y] = pointer(event);
         const mouseXValue = this.xScale.invert(x);
         const mouseYValue = this.yScale.invert(y);
+        
+
+        // get ID of the line that the mouse is hovering over
+        const mouseOverID = document
+          .elementsFromPoint(event.x, event.y)
+          .filter((element) => {
+            return element != null && element != undefined && element.tagName === 'path'
+          })[0];
+          
+        const countryName = mouseOverID ? mouseOverID.id : 'N/A';
 
         tooltip
           .style('display', 'block')
           .style('left', `${event.pageX}px`)
           .style('top', `${event.pageY}px`)
-          .html(`Country: ${event.target}
+          .html(`Country: ${countryName} <br/>
           x: ${mouseXValue.toFixed(0)}<br/>y: ${mouseYValue.toFixed(2)}`);
       })
       .on('mouseout', () => {

@@ -17,7 +17,14 @@ export interface Data {
   value: number;
 }
 export interface QueryResult {
-  id: string;
-  name: string;
-  regions: Region[];
+  rows: QueryRow[];
+} 
+export interface QueryRow {
+  region: string;
+  country: string;
+  indicator: string;
+  topic: string;
+  units: string;
+  year: number;
+  value: number;
 }

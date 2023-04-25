@@ -14,8 +14,6 @@ class DataService:
         
         query = query.split(";")[0].upper()
         
-        print(query)
-        
         cursor = self.db_manager.get_cursor()
         cursor.execute(query)
         result = cursor.fetchall()
@@ -26,6 +24,8 @@ class DataService:
 
         return result
 
+    def test_connection(self):
+        return self.db_manager.test_connection()
     #     if type == 'map':
     #         return self.fetch_map_data(query, self.cursor)
     #     else:
