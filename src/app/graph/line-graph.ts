@@ -34,6 +34,7 @@ export class LineGraph {
     d3ColorScale.schemeCategory10
   );
 
+
   private graphs: LineGraphData[] = [];
 
   private lineGenerator: Line<LineGraphDataPoint> = line<LineGraphDataPoint>()
@@ -211,7 +212,7 @@ export class LineGraph {
           .style('left', `${event.pageX}px`)
           .style('top', `${event.pageY}px`)
           .html(`Country: ${countryName} <br/>
-          x: ${mouseXValue.toFixed(0)}<br/>y: ${mouseYValue.toFixed(2)}`);
+          Year: ${mouseXValue.toFixed(0)}<br/>Average work hours: ${mouseYValue.toFixed(2)}`);
       })
       .on('mouseout', () => {
         // Hide tooltip when the mouse leaves the SVG area

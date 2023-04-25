@@ -10,12 +10,14 @@ import { QueryListComponent } from './query-list/query-list.component';
 
 import { AppRoutingModule } from './app-routing.module';
 import { ModeSwitchComponent } from './mode-switch/mode-switch.component';
+import { TuplesButtonComponent } from './tuples-button/tuples-button.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     QueryListComponent,
-    ModeSwitchComponent
+    ModeSwitchComponent,
+    TuplesButtonComponent
   ],
   imports: [
     BrowserModule,
