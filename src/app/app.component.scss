@@ -2,6 +2,10 @@
 app-header, app-footer {
   width: 100%;
 }
+app-footer {
+  position: fixed;
+  bottom: 0;
+}
 app-graph{
   flex: 1 1 auto;
 }
