@@ -1,283 +1,367 @@
 -- numTuples
-WITH TupleCounts AS (
-        SELECT 'country' as TableName, COUNT(*) as NumberOfTuples FROM country
-        UNION ALL
-        SELECT 'region' as TableName, COUNT(*) as NumberOfTuples FROM region
-        UNION ALL
-        SELECT 'developmentindicator' as TableName, COUNT(*) as NumberOfTuples FROM developmentindicator
-        UNION ALL
-        SELECT 'foreignaid' as TableName, COUNT(*) as NumberOfTuples FROM foreignaid
-        UNION ALL
-        SELECT 'mentalhealthandliteracy' as TableName, COUNT(*) as NumberOfTuples FROM mentalhealthandliteracy
-        UNION ALL
-        SELECT 'migrationandrefugees' as TableName, COUNT(*) as NumberOfTuples FROM migrationandrefugees
-        UNION ALL
-        SELECT 'militaryexpenditure' as TableName, COUNT(*) as NumberOfTuples FROM militaryexpenditure
-        UNION ALL
-        SELECT 'personalofficialassistance' as TableName, COUNT(*) as NumberOfTuples FROM personalofficialassistance
-        UNION ALL
-        SELECT 'povertyandincome' as TableName, COUNT(*) as NumberOfTuples FROM povertyandincome
-        UNION ALL
-        SELECT 'safewateraccess' as TableName, COUNT(*) as NumberOfTuples FROM safewateraccess
-        UNION ALL
-        SELECT 'vaccination' as TableName, COUNT(*) as NumberOfTuples FROM vaccination
-        UNION ALL
-        SELECT 'workinghours' as TableName, COUNT(*) as NumberOfTuples FROM workinghours
-    )
-    SELECT TableName, NumberOfTuples
-    FROM TupleCounts
-    UNION ALL
-    SELECT 'TotalNumberOfTuples' as TableName, SUM(NumberOfTuples) as NumberOfTuples
-    FROM TupleCounts;
+WITH TUPLECOUNTS AS (
+    SELECT 'COUNTRY' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+    FROM COUNTRY UNION ALL
+        SELECT 'REGION' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+        FROM REGION UNION ALL
+            SELECT 'DEVELOPMENTINDICATOR' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+            FROM DEVELOPMENTINDICATOR UNION ALL
+                SELECT 'FOREIGNAID' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                FROM FOREIGNAID UNION ALL
+                    SELECT 'MENTALHEALTHANDLITERACY' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                    FROM MENTALHEALTHANDLITERACY UNION ALL
+                        SELECT 'MIGRATIONANDREFUGEES' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                        FROM MIGRATIONANDREFUGEES UNION ALL
+                            SELECT 'MILITARYEXPENDITURE' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                            FROM MILITARYEXPENDITURE UNION ALL
+                                SELECT 'PERSONALOFFICIALASSISTANCE' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                                FROM PERSONALOFFICIALASSISTANCE UNION ALL
+                                    SELECT 'POVERTYANDINCOME' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                                    FROM POVERTYANDINCOME UNION ALL
+                                        SELECT 'SAFEWATERACCESS' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                                        FROM SAFEWATERACCESS UNION ALL
+                                            SELECT 'VACCINATION' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                                            FROM VACCINATION UNION ALL
+                                                SELECT 'WORKINGHOURS' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                                                FROM WORKINGHOURS
+)
+SELECT TABLENAME, NUMBEROFTUPLES
+FROM TUPLECOUNTS UNION ALL
+    SELECT 'TOTALNUMBEROFTUPLES' AS TABLENAME, SUM(NUMBEROFTUPLES) AS NUMBEROFTUPLES
+    FROM TUPLECOUNTS;
 
 -- totalNumTuples
-SELECT SUM(x.NumberOfTuples) as NumberOfTuples FROM (
-        SELECT 'country' as TableName, COUNT(*) as NumberOfTuples FROM country
-        UNION ALL
-        SELECT 'region' as TableName, COUNT(*) as NumberOfTuples FROM region
-        UNION ALL
-        SELECT 'developmentindicator' as TableName, COUNT(*) as NumberOfTuples FROM developmentindicator
-        UNION ALL
-        SELECT 'foreignaid' as TableName, COUNT(*) as NumberOfTuples FROM foreignaid
-        UNION ALL
-        SELECT 'mentalhealthandliteracy' as TableName, COUNT(*) as NumberOfTuples FROM mentalhealthandliteracy
-        UNION ALL
-        SELECT 'migrationandrefugees' as TableName, COUNT(*) as NumberOfTuples FROM migrationandrefugees
-        UNION ALL
-        SELECT 'militaryexpenditure' as TableName, COUNT(*) as NumberOfTuples FROM militaryexpenditure
-        UNION ALL
-        SELECT 'personalofficialassistance' as TableName, COUNT(*) as NumberOfTuples FROM personalofficialassistance
-        UNION ALL
-        SELECT 'povertyandincome' as TableName, COUNT(*) as NumberOfTuples FROM povertyandincome
-        UNION ALL
-        SELECT 'safewateraccess' as TableName, COUNT(*) as NumberOfTuples FROM safewateraccess
-        UNION ALL
-        SELECT 'vaccination' as TableName, COUNT(*) as NumberOfTuples FROM vaccination
-        UNION ALL
-        SELECT 'workinghours' as TableName, COUNT(*) as NumberOfTuples FROM workinghours
-    ) x;
-
-
+SELECT SUM(X.NUMBEROFTUPLES) AS NUMBEROFTUPLES
+FROM (
+        SELECT 'COUNTRY' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+        FROM COUNTRY UNION ALL
+            SELECT 'REGION' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+            FROM REGION UNION ALL
+                SELECT 'DEVELOPMENTINDICATOR' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                FROM DEVELOPMENTINDICATOR UNION ALL
+                    SELECT 'FOREIGNAID' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                    FROM FOREIGNAID UNION ALL
+                        SELECT 'MENTALHEALTHANDLITERACY' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                        FROM MENTALHEALTHANDLITERACY UNION ALL
+                            SELECT 'MIGRATIONANDREFUGEES' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                            FROM MIGRATIONANDREFUGEES UNION ALL
+                                SELECT 'MILITARYEXPENDITURE' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                                FROM MILITARYEXPENDITURE UNION ALL
+                                    SELECT 'PERSONALOFFICIALASSISTANCE' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                                    FROM PERSONALOFFICIALASSISTANCE UNION ALL
+                                        SELECT 'POVERTYANDINCOME' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                                        FROM POVERTYANDINCOME UNION ALL
+                                            SELECT 'SAFEWATERACCESS' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                                            FROM SAFEWATERACCESS UNION ALL
+                                                SELECT 'VACCINATION' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                                                FROM VACCINATION UNION ALL
+                                                    SELECT 'WORKINGHOURS' AS TABLENAME, COUNT(*) AS NUMBEROFTUPLES
+                                                    FROM WORKINGHOURS
+    ) X;
 
 -- poverty
-SELECT DISTINCT R.regionName AS region,  
-       countryData.year AS year, 
-       AVG(countryData.povertyRate) AS value 
-FROM ( 
-    SELECT DISTINCT PAI.cntryID, PAI.year, AVG(PAI.HEADCOUNT) AS povertyRate 
-    FROM PovertyAndIncome PAI 
-    JOIN DevelopmentIndicator DI ON PAI.cntryID = DI.cntryID AND PAI.year = DI.year AND PAI.INDID = DI.INDID 
-    WHERE DI.POPULATION > 0 AND PAI.HEADCOUNT > 0 
-    GROUP BY PAI.cntryID, PAI.year 
-    ORDER BY PAI.cntryID, PAI.year 
-) countryData 
-JOIN ( 
-    SELECT DISTINCT subquery.year, AVG(subquery.povertyRate) AS GlobalAveragePovertyRate 
-    FROM ( 
-        SELECT DISTINCT PAI.cntryID, PAI.year, (PAI.HEADCOUNT) AS povertyRate 
-        FROM PovertyAndIncome PAI 
-        JOIN DevelopmentIndicator DI ON PAI.cntryID = DI.cntryID AND PAI.year = DI.year AND PAI.INDID = DI.INDID 
-        WHERE DI.POPULATION > 0 AND PAI.HEADCOUNT > 0 
-    ) subquery 
-    WHERE subquery.year >= 1960 
-    GROUP BY subquery.year 
-    ORDER BY subquery.year 
-) GlobalAverage ON countryData.year = GlobalAverage.year 
-JOIN Country C ON countryData.cntryID = C.cntryID 
-JOIN Region R ON C.regID = R.regID 
-WHERE countryData.PovertyRate > GlobalAverage.GlobalAveragePovertyRate 
-GROUP BY R.regionName, countryData.year 
-ORDER BY region, year;
+SELECT DISTINCT R.REGIONNAME AS REGION, COUNTRYDATA.YEAR AS YEAR, AVG(COUNTRYDATA.POVERTYRATE) AS VALUE
+FROM (
+        SELECT DISTINCT PAI.CNTRYID, PAI.YEAR, AVG(PAI.HEADCOUNT) AS POVERTYRATE
+        FROM POVERTYANDINCOME PAI
+            JOIN DEVELOPMENTINDICATOR DI
+            ON PAI.CNTRYID = DI.CNTRYID
+            AND PAI.YEAR = DI.YEAR
+            AND PAI.INDID = DI.INDID
+        WHERE DI.POPULATION > 0
+            AND PAI.HEADCOUNT > 0
+        GROUP BY PAI.CNTRYID, PAI.YEAR
+        ORDER BY PAI.CNTRYID, PAI.YEAR
+    )       COUNTRYDATA
+    JOIN (
+        SELECT DISTINCT SUBQUERY.YEAR, AVG(SUBQUERY.POVERTYRATE) AS GLOBALAVERAGEPOVERTYRATE
+        FROM (
+                SELECT DISTINCT PAI.CNTRYID, PAI.YEAR, (PAI.HEADCOUNT) AS POVERTYRATE
+                FROM POVERTYANDINCOME PAI
+                    JOIN DEVELOPMENTINDICATOR DI
+                    ON PAI.CNTRYID = DI.CNTRYID
+                    AND PAI.YEAR = DI.YEAR
+                    AND PAI.INDID = DI.INDID
+                WHERE DI.POPULATION > 0
+                    AND PAI.HEADCOUNT > 0
+            ) SUBQUERY
+        WHERE SUBQUERY.YEAR >= 1960
+        GROUP BY SUBQUERY.YEAR
+        ORDER BY SUBQUERY.YEAR
+    ) GLOBALAVERAGE
+    ON COUNTRYDATA.YEAR = GLOBALAVERAGE.YEAR JOIN COUNTRY C
+    ON COUNTRYDATA.CNTRYID = C.CNTRYID
+    JOIN REGION R
+    ON C.REGID = R.REGID
+WHERE COUNTRYDATA.POVERTYRATE > GLOBALAVERAGE.GLOBALAVERAGEPOVERTYRATE
+GROUP BY R.REGIONNAME, COUNTRYDATA.YEAR
+ORDER BY REGION, YEAR;
 
 -- workHours
-SELECT DISTINCT R.regionName AS region, 
-       WH.year AS year, 
-       AVG(WH.annualWorkHrsWorker) AS value 
-    FROM Region R 
-    JOIN Country C ON R.regID = C.regID 
-    JOIN WorkingHours WH ON C.cntryID = WH.cntryID 
-    JOIN DevelopmentIndicator DI ON WH.indId = DI.indId AND WH.cntryID = DI.cntryID AND WH.year = DI.year 
-    WHERE WH.ANNUALWORKHRSWORKER IS NOT NULL AND WH.ANNUALWORKHRSWORKER > 0 
-    GROUP BY R.regionName, WH.year 
-    ORDER BY region, year;
-
-
+SELECT DISTINCT R.REGIONNAME AS REGION, WH.YEAR AS YEAR, AVG(WH.ANNUALWORKHRSWORKER) AS VALUE
+FROM REGION R
+    JOIN COUNTRY C
+    ON R.REGID = C.REGID JOIN WORKINGHOURS WH
+    ON C.CNTRYID = WH.CNTRYID
+    JOIN DEVELOPMENTINDICATOR DI
+    ON WH.INDID = DI.INDID
+    AND WH.CNTRYID = DI.CNTRYID
+    AND WH.YEAR = DI.YEAR
+WHERE WH.ANNUALWORKHRSWORKER IS NOT NULL
+    AND WH.ANNUALWORKHRSWORKER > 0
+GROUP BY R.REGIONNAME, WH.YEAR
+ORDER BY REGION, YEAR;
 
 -- vaccination
-WITH VaccinationRateChange AS (
-    SELECT V1989.cntryID, (V2000.percImmunized - V1989.percImmunized) AS rate_change
-    FROM Vaccination V1989
-    JOIN Vaccination V2000 ON V1989.cntryID = V2000.cntryID
-    WHERE V1989.year = 1989 AND V2000.year = 2000
-),
-
-BiggestDecreaseCountries AS (
-    SELECT cntryID
-    FROM VaccinationRateChange
-    ORDER BY rate_change
-    FETCH FIRST 5 ROWS ONLY
-),
-
-EarliestNurseMidwifeData AS (
-    SELECT cntryID, MIN(year) AS earliest_year
-    FROM DevelopmentIndicator
-    WHERE indicatorName = 'Nurses and midwives (per 1,000 people)' AND cntryID IN (SELECT cntryID FROM BiggestDecreaseCountries)
-    GROUP BY cntryID
-),
-
-LatestNurseMidwifeData AS (
-    SELECT cntryID, MAX(year) AS latest_year
-    FROM DevelopmentIndicator
-    WHERE indicatorName = 'Nurses and midwives (per 1,000 people)' AND cntryID IN (SELECT cntryID FROM BiggestDecreaseCountries)
-    GROUP BY cntryID
-),
-
-NurseMidwifeChange AS (
-    SELECT E.cntryID, (L.indicatorValue - E.indicatorValue) AS nurse_midwife_change
-    FROM DevelopmentIndicator E
-    JOIN DevelopmentIndicator L ON E.cntryID = L.cntryID
-    WHERE E.year IN (SELECT earliest_year FROM EarliestNurseMidwifeData WHERE cntryID = E.cntryID) 
-      AND L.year IN (SELECT latest_year FROM LatestNurseMidwifeData WHERE cntryID = L.cntryID)
-      AND E.indicatorName = 'Nurses and midwives (per 1,000 people)' AND L.indicatorName = 'Nurses and midwives (per 1,000 people)'
-      AND E.cntryID IN (SELECT cntryID FROM BiggestDecreaseCountries)
+WITH VACCINATIONRATECHANGE AS (
+    SELECT V1989.CNTRYID, (V2000.PERCIMMUNIZED - V1989.PERCIMMUNIZED) AS RATE_CHANGE
+    FROM VACCINATION V1989
+        JOIN VACCINATION V2000
+        ON V1989.CNTRYID = V2000.CNTRYID
+    WHERE V1989.YEAR = 1989
+        AND V2000.YEAR = 2000
+), BIGGESTDECREASECOUNTRIES AS (
+    SELECT CNTRYID
+    FROM VACCINATIONRATECHANGE
+    ORDER BY RATE_CHANGE FETCH FIRST 5 ROWS ONLY
+), EARLIESTNURSEMIDWIFEDATA AS (
+    SELECT CNTRYID, MIN(YEAR) AS EARLIEST_YEAR
+    FROM DEVELOPMENTINDICATOR
+    WHERE INDICATORNAME = 'Nurses and midwives (per 1,000 people)'
+        AND CNTRYID IN (
+            SELECT CNTRYID
+            FROM BIGGESTDECREASECOUNTRIES
+        )
+    GROUP BY CNTRYID
+), LATESTNURSEMIDWIFEDATA AS (
+    SELECT CNTRYID, MAX(YEAR) AS LATEST_YEAR
+    FROM DEVELOPMENTINDICATOR
+    WHERE INDICATORNAME = 'Nurses and midwives (per 1,000 people)'
+        AND CNTRYID IN (
+            SELECT CNTRYID
+            FROM BIGGESTDECREASECOUNTRIES
+        )
+    GROUP BY CNTRYID
+), NURSEMIDWIFECHANGE AS (
+    SELECT E.CNTRYID, (L.INDICATORVALUE - E.INDICATORVALUE) AS NURSE_MIDWIFE_CHANGE
+    FROM DEVELOPMENTINDICATOR E
+        JOIN DEVELOPMENTINDICATOR L
+        ON E.CNTRYID = L.CNTRYID
+    WHERE E.YEAR IN (
+            SELECT EARLIEST_YEAR
+            FROM EARLIESTNURSEMIDWIFEDATA
+            WHERE CNTRYID = E.CNTRYID
+        )
+        AND L.YEAR IN (
+            SELECT LATEST_YEAR
+            FROM LATESTNURSEMIDWIFEDATA
+            WHERE CNTRYID = L.CNTRYID
+        )
+        AND E.INDICATORNAME = 'Nurses and midwives (per 1,000 people)'
+        AND L.INDICATORNAME = 'Nurses and midwives (per 1,000 people)'
+        AND E.CNTRYID IN (
+            SELECT CNTRYID
+            FROM BIGGESTDECREASECOUNTRIES
+        )
 )
-
-SELECT C.countryName, NMC.nurse_midwife_change
-FROM NurseMidwifeChange NMC
-JOIN Country C ON NMC.cntryID = C.cntryID
-ORDER BY C.countryName;
-
+SELECT C.COUNTRYNAME, NMC.NURSE_MIDWIFE_CHANGE
+FROM NURSEMIDWIFECHANGE NMC
+    JOIN COUNTRY C
+    ON NMC.CNTRYID = C.CNTRYID
+ORDER BY C.COUNTRYNAME;
 
 -- literacy
-WITH CountryLiteracyGroups AS (
-    SELECT MH.year, C.cntryID,
-           CASE
-               WHEN MH.literacyRateAdult >= 90 THEN 'High'
-               ELSE 'Lower or Average'
-           END AS literacy_group
-    FROM MentalHealthAndLiteracy MH
-    JOIN Country C ON MH.cntryID = C.cntryID
-    WHERE MH.year >= 1990
-),
-
-MentalHealthChange AS (
-    SELECT CLG.year, CLG.literacy_group,
-           AVG(MH.shareMentalDisorder) AS avg_mental_health_change
-    FROM CountryLiteracyGroups CLG
-    JOIN MentalHealthAndLiteracy MH ON CLG.cntryID = MH.cntryID AND CLG.year = MH.year
-    GROUP BY CLG.year, CLG.literacy_group
+WITH COUNTRYLITERACYGROUPS AS (
+    SELECT MH.YEAR, C.CNTRYID, CASE
+            WHEN MH.LITERACYRATEADULT >= 90 THEN
+                'High'
+            ELSE
+                'Lower or Average'
+        END AS LITERACY_GROUP
+    FROM MENTALHEALTHANDLITERACY MH
+        JOIN COUNTRY C
+        ON MH.CNTRYID = C.CNTRYID
+    WHERE MH.YEAR >= 1990
+), MENTALHEALTHCHANGE AS (
+    SELECT CLG.YEAR, CLG.LITERACY_GROUP, AVG(MH.SHAREMENTALDISORDER) AS AVG_MENTAL_HEALTH_CHANGE
+    FROM COUNTRYLITERACYGROUPS CLG
+        JOIN MENTALHEALTHANDLITERACY MH
+        ON CLG.CNTRYID = MH.CNTRYID
+        AND CLG.YEAR = MH.YEAR
+    GROUP BY CLG.YEAR, CLG.LITERACY_GROUP
 )
-
-SELECT MHC.year, MHC.literacy_group, MHC.avg_mental_health_change
-FROM MentalHealthChange MHC
-ORDER BY MHC.year, MHC.literacy_group;
+SELECT MHC.YEAR, MHC.LITERACY_GROUP, MHC.AVG_MENTAL_HEALTH_CHANGE
+FROM MENTALHEALTHCHANGE MHC
+ORDER BY MHC.YEAR, MHC.LITERACY_GROUP;
 
 -- water
-WITH UnsafeWaterDeaths AS (
-SELECT SWA.year, SUM(SWA.totalDeaths) AS total_deaths
-FROM SafeWaterAccess SWA
-WHERE SWA.year >= 1990
-GROUP BY SWA.year
+WITH UNSAFEWATERDEATHS AS (
+    SELECT SWA.YEAR, SUM(SWA.TOTALDEATHS) AS TOTAL_DEATHS
+    FROM SAFEWATERACCESS SWA
+    WHERE SWA.YEAR >= 1990
+    GROUP BY SWA.YEAR
 )
-
-SELECT year, total_deaths
-FROM UnsafeWaterDeaths
-ORDER BY year;
-
-
+SELECT YEAR, TOTAL_DEATHS
+FROM UNSAFEWATERDEATHS
+ORDER BY YEAR;
 
 -- military
-WITH BillionDollarDefenseCountries AS (
-    SELECT ME.cntryID
-    FROM MilitaryExpenditure ME
-    WHERE ME.year BETWEEN 1959 AND 2019
-    GROUP BY ME.cntryID
-    HAVING MIN(ME.totalMilitaryExpenditure) > 1000000000
-),
-
-IncomeInequality AS (
-    SELECT PAI.year, PAI.cntryID, PAI.giniIndex
-    FROM PovertyAndIncome PAI
+WITH BILLIONDOLLARDEFENSECOUNTRIES AS (
+    SELECT ME.CNTRYID
+    FROM MILITARYEXPENDITURE ME
+    WHERE ME.YEAR BETWEEN 1959
+        AND 2019
+    GROUP BY ME.CNTRYID
+    HAVING MIN(ME.TOTALMILITARYEXPENDITURE) > 1000000000
+), INCOMEINEQUALITY AS (
+    SELECT PAI.YEAR, PAI.CNTRYID, PAI.GINIINDEX
+    FROM POVERTYANDINCOME PAI
 )
-
-SELECT II.year, AVG(II.giniIndex) AS avg_income_inequality
-FROM BillionDollarDefenseCountries BDDC
-JOIN IncomeInequality II ON BDDC.cntryID = II.cntryID
-WHERE II.year BETWEEN 1959 AND 2019
-GROUP BY II.year
-ORDER BY II.year;
-
-
+SELECT II.YEAR, AVG(II.GINIINDEX) AS AVG_INCOME_INEQUALITY
+FROM BILLIONDOLLARDEFENSECOUNTRIES BDDC
+    JOIN INCOMEINEQUALITY II
+    ON BDDC.CNTRYID = II.CNTRYID
+WHERE II.YEAR BETWEEN 1959
+    AND 2019
+GROUP BY II.YEAR
+ORDER BY II.YEAR;
 
 -- migration
-WITH RefugeeChange AS (
-    SELECT cntryID, SUM(MigrantValue) AS refugee_change
-    FROM MigrationAndRefugees
-    WHERE (year = 2001 OR year = 2002) AND typeOfMigrants  = 'Refugees by origin'
-    GROUP BY cntryID
-    HAVING COUNT(year) = 2
-),
-
-TopRefugeeChangeCountries AS (
-    SELECT cntryID
+WITH REFUGEECHANGE AS (
+    SELECT CNTRYID, SUM(MIGRANTVALUE) AS REFUGEE_CHANGE
+    FROM MIGRATIONANDREFUGEES
+    WHERE (YEAR = 2001
+        OR YEAR = 2002)
+        AND TYPEOFMIGRANTS = 'Refugees by origin'
+    GROUP BY CNTRYID
+    HAVING COUNT(YEAR) = 2
+), TOPREFUGEECHANGECOUNTRIES AS (
+    SELECT CNTRYID
     FROM (
-        SELECT cntryID, refugee_change, ROW_NUMBER() OVER (ORDER BY refugee_change) AS rn_dec, ROW_NUMBER() OVER (ORDER BY refugee_change DESC) AS rn_inc
-        FROM RefugeeChange
-    )
-    WHERE rn_dec <= 5 OR rn_inc <= 5
-),
-
-TotalMilitaryExpenditure AS (
-    SELECT cntryID, year, SUM(totalMilitaryExpenditure) AS total_expenditure
-    FROM MilitaryExpenditure
-    WHERE year BETWEEN 1959 AND 2019
-    GROUP BY cntryID, year
+            SELECT CNTRYID, REFUGEE_CHANGE, ROW_NUMBER() OVER (
+            ORDER BY REFUGEE_CHANGE) AS RN_DEC, ROW_NUMBER() OVER (
+            ORDER BY REFUGEE_CHANGE DESC) AS RN_INC
+            FROM REFUGEECHANGE
+        )
+    WHERE RN_DEC <= 5
+        OR RN_INC <= 5
+), TOTALMILITARYEXPENDITURE AS (
+    SELECT CNTRYID, YEAR, SUM(TOTALMILITARYEXPENDITURE) AS TOTAL_EXPENDITURE
+    FROM MILITARYEXPENDITURE
+    WHERE YEAR BETWEEN 1959
+        AND 2019
+    GROUP BY CNTRYID, YEAR
 )
-
-SELECT C.countryName, TME.year, TME.total_expenditure
-FROM TotalMilitaryExpenditure TME
-JOIN TopRefugeeChangeCountries TRCC ON TME.cntryID = TRCC.cntryID
-JOIN Country C ON TME.cntryID = C.cntryID
-ORDER BY C.countryName, TME.year;
-
-
+SELECT C.COUNTRYNAME, TME.YEAR, TME.TOTAL_EXPENDITURE
+FROM TOTALMILITARYEXPENDITURE TME
+    JOIN TOPREFUGEECHANGECOUNTRIES TRCC
+    ON TME.CNTRYID = TRCC.CNTRYID JOIN COUNTRY C
+    ON TME.CNTRYID = C.CNTRYID
+ORDER BY C.COUNTRYNAME, TME.YEAR;
 
 -- immigrants
-SELECT
-    C.countryName,
-    R.regionName,
-    PA.year,
-    SUM(PA.numberOfImmigrants) AS total_immigrants
-FROM
-    Country C
-    INNER JOIN Region R ON C.regID = R.regID
-    INNER JOIN PersonalOfficialAssistance PA ON C.cntryID = PA.cntryID
-WHERE
-    PA.year = 2009
-GROUP BY
-    C.countryName,
-    R.regionName,
-    PA.year
-ORDER BY
-    total_immigrants DESC;
-
-
+SELECT C.COUNTRYNAME, R.REGIONNAME, PA.YEAR, SUM(PA.NUMBEROFIMMIGRANTS) AS TOTAL_IMMIGRANTS
+FROM COUNTRY C
+    INNER JOIN REGION R
+    ON C.REGID = R.REGID
+    INNER JOIN PERSONALOFFICIALASSISTANCE PA
+    ON C.CNTRYID = PA.CNTRYID
+WHERE PA.YEAR = 2009
+GROUP BY C.COUNTRYNAME, R.REGIONNAME, PA.YEAR
+ORDER BY TOTAL_IMMIGRANTS DESC;
 
 -- assistance
-WITH HighImmigrationCountries AS (
-    SELECT year, cntryID
-    FROM PersonalOfficialAssistance
-    WHERE numberOfImmigrants > (SELECT AVG(numberOfImmigrants) FROM PersonalOfficialAssistance) 
-),
-
-ODAReceivedByHighImmigration AS (
-    SELECT HIC.year, SUM(FA.aidReceivedTotalUSDollars) AS total_ODA_received
-    FROM HighImmigrationCountries HIC
-    JOIN ForeignAid FA ON HIC.cntryID = FA.cntryID AND HIC.year = FA.year
-    WHERE HIC.year BETWEEN 1990 AND 2020
-    GROUP BY HIC.year
+WITH HIGHIMMIGRATIONCOUNTRIES AS (
+    SELECT YEAR, CNTRYID
+    FROM PERSONALOFFICIALASSISTANCE
+    WHERE NUMBEROFIMMIGRANTS > (
+            SELECT AVG(NUMBEROFIMMIGRANTS)
+            FROM PERSONALOFFICIALASSISTANCE
+        )
+), ODARECEIVEDBYHIGHIMMIGRATION AS (
+    SELECT HIC.YEAR, SUM(FA.AIDRECEIVEDTOTALUSDOLLARS) AS TOTAL_ODA_RECEIVED
+    FROM HIGHIMMIGRATIONCOUNTRIES HIC
+        JOIN FOREIGNAID FA
+        ON HIC.CNTRYID = FA.CNTRYID
+        AND HIC.YEAR = FA.YEAR
+    WHERE HIC.YEAR BETWEEN 1990
+        AND 2020
+    GROUP BY HIC.YEAR
 )
+SELECT YEAR, TOTAL_ODA_RECEIVED
+FROM ODARECEIVEDBYHIGHIMMIGRATION
+ORDER BY YEAR;
 
-SELECT year, total_ODA_received
-FROM ODAReceivedByHighImmigration
-ORDER BY year;
+WITH COUNTRYLITERACYGROUPS AS (
+    SELECT MH.YEAR, C.CNTRYID, C.COUNTRYNAME, CASE
+            WHEN MH.LITERACYRATEADULT >= 90 THEN
+                'High'
+            ELSE
+                'Lower or Average'
+        END AS LITERACY_GROUP
+    FROM MENTALHEALTHANDLITERACY MH
+        JOIN COUNTRY C
+        ON MH.CNTRYID = C.CNTRYID
+    WHERE MH.YEAR >= 1990
+), MENTALHEALTHCHANGE AS (
+    SELECT CLG.YEAR, CLG.LITERACY_GROUP, CLG.COUNTRYNAME, AVG(MH.SHAREMENTALDISORDER) AS AVG_MENTAL_HEALTH_CHANGE
+    FROM COUNTRYLITERACYGROUPS CLG
+        JOIN MENTALHEALTHANDLITERACY MH
+        ON CLG.CNTRYID = MH.CNTRYID
+        AND CLG.YEAR = MH.YEAR
+    GROUP BY CLG.YEAR, CLG.COUNTRYNAME, CLG.LITERACY_GROUP
+)
+SELECT DISTINCT MHC.YEAR, MHC.LITERACY_GROUP, MHC.COUNTRYNAME, MHC.AVG_MENTAL_HEALTH_CHANGE
+FROM MENTALHEALTHCHANGE MHC
+ORDER BY MHC.YEAR, MHC.LITERACY_GROUP;
+
+WITH MILITARYEXPENDITURESHARE AS (
+    SELECT CNTRYID, YEAR, MILITARYEXPENDITURESHAREGDP
+    FROM MILITARYEXPENDITURE
+    WHERE YEAR BETWEEN 1996
+        AND 2006
+), PERSONALREMITTANCES AS (
+    SELECT CNTRYID, YEAR, PERSONALREMITTANCESRECEIVED
+    FROM PERSONALOFFICIALASSISTANCE
+    WHERE YEAR BETWEEN 1996
+        AND 2006
+)
+SELECT R.REGION, MES.YEAR, AVG(MES.MILITARYEXPENDITURESHAREGDP) AS VALUE
+FROM MILITARYEXPENDITURESHARE MES
+    JOIN PERSONALREMITTANCES PR
+    ON MES.CNTRYID = PR.CNTRYID
+    AND MES.YEAR = PR.YEAR JOIN COUNTRY C
+    ON MES.CNTRYID = C.CNTRYID
+    JOIN REGION R
+    ON C.REGID = R.REGID
+GROUP BY R.REGIONNAME, MES.YEAR
+ORDER BY R.REGIONNAME, MES.YEAR;
+
+
+
+
+
+WITH HIGHIMMIGRATIONCOUNTRIES AS (
+    SELECT YEAR, CNTRYID, NUMBEROFIMMIGRANTS
+    FROM PERSONALOFFICIALASSISTANCE
+    WHERE NUMBEROFIMMIGRANTS > (
+            SELECT AVG(NUMBEROFIMMIGRANTS)
+            FROM PERSONALOFFICIALASSISTANCE
+        )
+), ODARECEIVEDBYHIGHIMMIGRATION AS (
+    SELECT HIC.YEAR, R.REGIONNAME, HIC.NUMBEROFIMMIGRANTS, SUM(FA.AIDRECEIVEDTOTALUSDOLLARS) AS TOTAL_ADG_RECIEVED
+    FROM HIGHIMMIGRATIONCOUNTRIES HIC
+        JOIN FOREIGNAID FA
+        ON HIC.CNTRYID = FA.CNTRYID
+        AND HIC.YEAR = FA.YEAR JOIN COUNTRY C
+        ON HIC.CNTRYID = C.CNTRYID
+        JOIN REGION R
+        ON C.REGID = R.REGID
+    WHERE HIC.YEAR BETWEEN 1990
+        AND 2020
+    GROUP BY HIC.YEAR, R.REGIONNAME, HIC.NUMBEROFIMMIGRANTS
+)
+SELECT YEAR, (TOTAL_ADG_RECIEVED/ NUMBEROFIMMIGRANTS) AS RATIO_AIDRECIEVED_AND_IMMIGRANTS, REGIONNAME
+FROM ODARECEIVEDBYHIGHIMMIGRATION
+WHERE (TOTAL_ADG_RECIEVED/ NUMBEROFIMMIGRANTS) > 0
+ORDER BY YEAR;

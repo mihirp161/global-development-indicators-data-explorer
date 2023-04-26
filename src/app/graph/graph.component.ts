@@ -15,6 +15,7 @@ export class GraphComponent implements OnInit {
   @ViewChild('graphContainer', { static: true }) graphContainer!: ElementRef;
   private lineGraph!: LineGraph;
   query!: Query;
+  queryTitle!: QueryTitle;
   queryData!: LineGraphData[];
 
   title!: string;
@@ -40,10 +41,8 @@ export class GraphComponent implements OnInit {
   initializeLineGraph(id: string): void {
     // Remove the previous graph if it exists.
     this.graphContainer.nativeElement.innerHTML = '';
-    
-    const graphTitle = queryTitles.find((queryTitle: QueryTitle) => queryTitle.id === id)?.title || '';
-    const indicator = queryTitles.find((queryTitle: QueryTitle) => queryTitle.id === id)?.indicator || '';
-    this.lineGraph = new LineGraph(this.graphContainer, graphTitle, indicator);
+    this.queryTitle = queryTitles.find((queryTitle: QueryTitle) => queryTitle.id === id) || queryTitles[0];
+    this.lineGraph = new LineGraph(this.graphContainer, this.queryTitle.title, this.queryTitle.indicator);
   }
   
   private loadData(id: string): void {

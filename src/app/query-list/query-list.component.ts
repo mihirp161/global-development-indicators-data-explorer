@@ -9,7 +9,7 @@ import { QueryTitle, queryTitles } from '../models/title.model';
   styleUrls: ['./query-list.component.scss'],
 })
 export class QueryListComponent implements OnInit {
-  queryTitles = ['workHours', 'poverty', 'literacy', 'vaccination'];
+  queryTitles = ['workHours', 'poverty', 'literacy', 'military', 'immigrants'];
   @Output() titleSelected = new EventEmitter<string>();
 
   constructor(private router: Router) {
