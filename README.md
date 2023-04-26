@@ -82,3 +82,6 @@ pipenv is the Python equivalent of npm. In larger projects like these, a package
 >     - Copy the output of this command and paste it into your PATH variable.
 > - Install back-end dependencies: `pipenv install`
 >   - Once the dependencies are installed, you're done. This only needs to be done once (per machine).
+
+#### Raw data sources
+We used World Development Indicator, Gapminder, and Our World in Data [exact links coming soon....]
