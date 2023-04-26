@@ -6,7 +6,6 @@ import {
   LineGraphDataPoint,
   Query,
 } from '../models/data.models';
-import { Tooltip } from './tooltip';
 
 export class LineGraph {
   private svg: any; // Changed from 'any' to 'd3.Selection<SVGSVGElement, unknown, null, undefined>'
@@ -23,6 +22,7 @@ export class LineGraph {
   );
 
   private graphs: LineGraphData[] = [];
+  private labels: string[] = [];
 
   private lineGenerator: d3.Line<LineGraphDataPoint> = d3.line<LineGraphDataPoint>()
     .x((d) => this.xScale(d.year))
@@ -104,9 +104,31 @@ export class LineGraph {
 
   updateGraph(data: LineGraphDataPoint[], region: string): void {
     this.updateDomain(data);
-    this.updateAxes();
     this.drawLine(data, region);
+    this.labels.push(region);
     this.addTooltip();
+  }
+
+  updateData(graphs: Query): void {
+    const labels: string[] = [];
+    const allGraphData: LineGraphDataPoint[] = [];
+    
+    if (graphs == undefined || graphs.data.length == 0) {
+      console.error('No data to update graph with');
+      return;
+    }
+    graphs.data.forEach((graph: LineGraphData) => {
+      
+    const graphData: LineGraphDataPoint[] = [];
+      this.graphs.push(graph);
+      graphData.push(...graph.data);
+      allGraphData.push(...graph.data);
+      this.updateGraph(graphData, graph.region);
+    });
+    
+    this.updateDomain(allGraphData);
+    this.updateAxes();
+    this.drawLegend();
   }
 
   private updateDomain(data: LineGraphDataPoint[]): void {
@@ -115,6 +137,7 @@ export class LineGraph {
       this.yScale.domain(d3.extent(data, (d) => d.value) as [number, number]);
     }
   }
+  
 
   private drawLine(data: LineGraphDataPoint[], color: string): void {
     this.svg
@@ -133,23 +156,6 @@ export class LineGraph {
     this.svg.select('.y-axis').transition().duration(750).call(this.yAxis);
  }
 
-  updateData(graphs: Query): void {
-    const allGraphData: LineGraphDataPoint[] = [];
-    if (graphs == undefined || graphs.data.length == 0) {
-      console.error('No data to update graph with');
-      return;
-    }
-    graphs.data.forEach((graph: LineGraphData) => {
-      
-    const graphData: LineGraphDataPoint[] = [];
-      this.graphs.push(graph);
-      graphData.push(...graph.data);
-      allGraphData.push(...graph.data);
-      this.updateGraph(graphData, graph.region);
-    });
-    
-    this.updateDomain(allGraphData);
-  }
 
   private addTooltip(): void {
     const tooltip = d3.select('body')
@@ -166,7 +172,6 @@ export class LineGraph {
         const mouseXValue = this.xScale.invert(x);
         const mouseYValue = this.yScale.invert(y);
         
-
         // get ID of the line that the mouse is hovering over
         const mouseOverID = document
           .elementsFromPoint(event.x, event.y)
@@ -174,7 +179,8 @@ export class LineGraph {
             return element != null && element != undefined && element.tagName === 'path'
           })[0];
           
-        const region = mouseOverID ? mouseOverID.id : 'N/A';
+        if (mouseOverID) {
+        const region = mouseOverID.id;
 
         tooltip
           .style('display', 'block')
@@ -183,10 +189,41 @@ export class LineGraph {
           .html(`Region: ${region} <br/>
           Year: ${mouseXValue.toFixed(0)} <br/>
           ${this.title}: ${mouseYValue.toFixed(2)}`);
+        }
       })
       .on('mouseout', () => {
         // Hide tooltip when the mouse leaves the SVG area
         tooltip.style('display', 'none');
       });
+  }
+
+  drawLegend(): void {
+    const legend = this.svg
+      .append('g')
+      .attr('class', 'legend')
+      .attr('transform', `translate(${this.width - 177}, 0)`);
+
+    let location = 0;
+
+    for (let label of this.labels) {
+      // draw box labelling line color
+      legend
+        .append('rect')
+        .attr('x', 0)
+        .attr('y', (location += 20))
+        .attr('width', 18)
+        .attr('height', 18)
+        .style('fill', this.colorScale(label));
+
+      // draw text next to box
+      legend
+        .append('text')
+        .attr('x', 24)
+        .attr('y', location += 10)
+        .attr('dy', '.35em')
+        .style('text-anchor', 'start')
+        .style('font-family', 'sans-serif')
+        .text(label);
+    }
   }
 }
