@@ -2,7 +2,7 @@ import { BehaviorSubject } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { ApiService } from './api.service';
 import { DataValidationService } from './data-validation.service';
-import { LineGraphData } from '../models/line-graph-data.model';
+import { LineGraphData } from '../models/data.models';
 
 @Injectable({
   providedIn: 'root'

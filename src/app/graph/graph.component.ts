@@ -1,8 +1,10 @@
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
-import { LineGraph } from '../graph/line-graph';
+import { Component, OnInit, ElementRef, ViewChild, QueryList } from '@angular/core';
+import { LineGraph } from './line-graph';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { QueryDataService } from '../services/query-data.service';
-import { LineGraphData } from '../models/line-graph-data.model';
+import { DataService } from '../services/data.service';
+import { QueryTitle, queryTitles } from '../models/title.model';
+import { Query, LineGraphData } from '../models/data.models';
+import { catchError, map, tap } from 'rxjs';
 
 @Component({
   selector: 'app-graph',
@@ -12,67 +14,45 @@ import { LineGraphData } from '../models/line-graph-data.model';
 export class GraphComponent implements OnInit {
   @ViewChild('graphContainer', { static: true }) graphContainer!: ElementRef;
   private lineGraph!: LineGraph;
+  query!: Query;
+  queryData!: LineGraphData[];
 
   title!: string;
-  mode!: string;
 
-  
-  constructor(private queryDataService: QueryDataService, private route: ActivatedRoute) {
-    // inject title into QueryDataService
+  constructor(private dataService: DataService, private route: ActivatedRoute) {
     this.route.paramMap.subscribe((params: ParamMap) => {
-      this.title = params.get('title') || 'workHours';
-      this.mode = params.get('mode') || 'graph';
-      this.queryDataService.loadQuery(this.title);
-    }
-    );
-    
+      this.updateTitle(params);
+    });
   }
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params: ParamMap) => {
-      this.title = params.get('title') || 'workHours';
-      this.mode = params.get('mode') || 'graph';
-    });
-    const title = this.getGraphTitle(this.title);
-    const indicator = this.getGraphIndicator(this.title);
-    this.lineGraph = new LineGraph(this.graphContainer, title, indicator);
-    this.queryDataService.queries.subscribe((data: LineGraphData[]) => {
-      this.lineGraph.updateData(data);
-    // this.lineGraph = new LineGraph(this.graphContainer);
-    // this.apiService.fetchData().subscribe((data: QueryResultData) => {
-    //   this.lineGraph.setData(data);
+      this.updateTitle(params);
+      this.initializeLineGraph(this.title);
+      this.loadData(this.title);
     });
   }
-  getGraphTitle(title: string): string {
-    switch (title) {
-      case 'poverty':
-        return 'Poverty';
-      case 'education':
-        return 'Education';
-      case 'health':
-        return 'Health';
-      case 'population':
-        return 'Population';
-      case 'workHours':
-        return 'Work hours';
-      default:
-        return 'Poverty';
-    }
+
+  updateTitle(params: ParamMap): void {
+    this.title = params.get('title') || 'workHours';
   }
-  getGraphIndicator(title: string): string {
-    switch (title) {
-      case 'poverty':
-        return 'Poverty rate';
-      case 'education':
-        return 'Literacy rate';
-      case 'health':
-        return 'Life expectancy';
-      case 'population':
-        return 'Population';
-      case 'workHours':
-        return 'Work hours';
-      default:
-        return 'Poverty rate';
-    }
+
+  initializeLineGraph(id: string): void {
+    // Remove the previous graph if it exists.
+    this.graphContainer.nativeElement.innerHTML = '';
+    
+    const graphTitle = queryTitles.find((queryTitle: QueryTitle) => queryTitle.id === id)?.title || '';
+    const indicator = queryTitles.find((queryTitle: QueryTitle) => queryTitle.id === id)?.indicator || '';
+    this.lineGraph = new LineGraph(this.graphContainer, graphTitle, indicator);
+  }
+  
+  private loadData(id: string): void {
+    this.dataService.getQueryData(id).subscribe(
+      (query: Query) => {
+        this.query = query;
+        console.log('queryData:', this.query);
+        this.lineGraph.updateData(this.query);
+      }
+    );
   }
 }

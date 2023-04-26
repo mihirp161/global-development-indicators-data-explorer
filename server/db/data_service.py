@@ -7,12 +7,11 @@ class DataService:
         self.query_manager = QueryManager()
         self.db_manager = db_manager
 
-    def fetch_data(self, query_name, type):
+    def fetch_data(self, query_name):
         query = self.query_manager.fetch_query(query_name)
         if (query == ValueError):
             return
         
-        query = query.split(";")[0].upper()
         
         cursor = self.db_manager.get_cursor()
         cursor.execute(query)
@@ -26,21 +25,7 @@ class DataService:
 
     def test_connection(self):
         return self.db_manager.test_connection()
-    #     if type == 'map':
-    #         return self.fetch_map_data(query, self.cursor)
-    #     else:
-    #         return self.fetch_graph_data(query, self.cursor)
-
-    # def fetch_graph_data(self, query, cursor):
-    #     cursor.execute(query)
-    #     result = cursor.fetchall()
-    #     return [{'year': row[0], 'count': row[1]} for row in result]
-
-    # def fetch_map_data(self, query, cursor):
-    #     cursor.execute(query)
-    #     return cursor.fetchall()
-       
-       
+    
     # def validate_data(self, result):
     #     try:
     #         for row in result:

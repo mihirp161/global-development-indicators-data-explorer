@@ -1,5 +1,5 @@
-<mat-button-toggle-group id="query-titles" value="workHours">
-    <mat-button-toggle 
+<mat-button-toggle-group id="query-titles">
+    <mat-button-toggle mat-raised-button
     *ngFor="let title of queryTitles" 
     (click)="onTitleSelect(title)" 
     value="{{title}}">

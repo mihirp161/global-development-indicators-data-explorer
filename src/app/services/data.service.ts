@@ -1,32 +1,78 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { GeoJsonData } from '../models/geojson-data.model';
-import { QueryResult } from '../models/query-result.model';
+import { Observable, throwError } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
+
+import { RawDataPoint, ApiResponse, LineGraphDataPoint, LineGraphData, Query } from '../models/data.models';
+import { DataValidationService } from './data-validation.service';
+import { ApiService } from './api.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class DataService {
-  private baseUrl = 'http://localhost:4201/queries';
+  constructor(
+    private http: HttpClient,
+    private dataValidationService: DataValidationService,
+    private apiService: ApiService
+  ) {}
+  
+  private static transformData(data: any, id: string): Query {
+    if (data == undefined || !data.length) throw Error('No data returned from API.');
+    // const uniqueIndicators = new Set<string>();
+    // const uniqueTopics = new Set<string>();
+    const lineGraphDataMap = new Map<string, LineGraphData>();
 
-  constructor(private http: HttpClient) {}
+    data.forEach((point: any) => {
+      // uniqueIndicators.add(point[1]);
+      // uniqueTopics.add(point[2]);
 
-  getTestData(): Observable<any> {
-      return this.http.get<{ count: number; year: number }[]>(`${this.baseUrl}/test`);
+      if (!lineGraphDataMap.has(point[0]))
+        lineGraphDataMap.set(point[0], { region: point[0], data: [] });
+        
+      const lineGraphData = lineGraphDataMap.get(point[0]) as LineGraphData;
+      if (lineGraphData) {
+        lineGraphData.data.push({
+          year: point[1],
+          value: point[2],
+        });
+        lineGraphDataMap.set(point[0], lineGraphData);
+      }
+    });
+
+    // console.table(Array.from(lineGraphDataMap.values()));
+    
+    return {
+      id: id,
+      // indicators: Array.from(uniqueIndicators),
+      // topics: Array.from(uniqueTopics),
+      data: Array.from(lineGraphDataMap.values()),
+    };
   }
 
-  getPovertyData(type: string): Observable<{ count: number; year: number }[]> {
-    if (type === 'map')
-      return this.http.get<{ count: number; year: number }[]>(`${this.baseUrl}/poverty/map`);
-    else
-      return this.http.get<{ count: number; year: number }[]>(`${this.baseUrl}/poverty/graph`);
+  public getNumTuples(): Observable<number> {
+    return this.apiService.fetchNumTuples();
   }
-  getGeoJsonData(): Observable<GeoJsonData> {
-    const dataUrl = "assets/data/countries.geojson"
-    return this.http.get<GeoJsonData>(dataUrl);
-  }
-  getQueryData(query: string): Observable<QueryResult[]> {
-    return this.http.get<QueryResult[]>(`${this.baseUrl}/${query}`);
+
+  public getQueryData(id: string): Observable<Query> {
+    console.info(`Fetching data for query: ${id}...`);
+    return this.apiService.fetchQueryData(id).pipe(
+      catchError((error) => {
+        console.error('Error fetching data:', error);
+        return throwError('Error fetching data');
+      }),
+      map((response: any) => {
+        // console.table(response);
+
+        console.info('Data received. Validating data...');
+
+        if (!this.dataValidationService.validateData(response))
+          throw new Error('Invalid data format');
+
+        console.info('Data validated. Transforming data...');
+
+        return DataService.transformData(response, id);
+      })
+    );
   }
 }
