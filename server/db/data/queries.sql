@@ -58,50 +58,48 @@ SELECT SUM(x.NumberOfTuples) as NumberOfTuples FROM (
     ) x;
 
 
--- SELECT region, country, indicator, topic, units, year, value
 
 -- poverty
-SELECT DISTINCT R.regionName AS region, 
-       countryData.year AS year,
-       AVG(countryData.povertyRate) AS value
-FROM (
-    SELECT DISTINCT PAI.cntryID, PAI.year, AVG(PAI.HEADCOUNT) AS povertyRate
-    FROM PovertyAndIncome PAI
-    JOIN DevelopmentIndicator DI ON PAI.cntryID = DI.cntryID AND PAI.year = DI.year AND PAI.INDID = DI.INDID
-    WHERE DI.POPULATION > 0 AND PAI.HEADCOUNT > 0
-    GROUP BY PAI.cntryID, PAI.year
-    ORDER BY PAI.cntryID, PAI.year
-) countryData
-JOIN (
-    SELECT DISTINCT subquery.year, AVG(subquery.povertyRate) AS GlobalAveragePovertyRate
-    FROM (
-        SELECT DISTINCT PAI.cntryID, PAI.year, (PAI.HEADCOUNT) AS povertyRate
-        FROM PovertyAndIncome PAI
-        JOIN DevelopmentIndicator DI ON PAI.cntryID = DI.cntryID AND PAI.year = DI.year AND PAI.INDID = DI.INDID
-        WHERE DI.POPULATION > 0 AND PAI.HEADCOUNT > 0
-    ) subquery
-    WHERE subquery.year >= 1960
-    GROUP BY subquery.year
-    ORDER BY subquery.year
-) GlobalAverage ON countryData.year = GlobalAverage.year
-JOIN Country C ON countryData.cntryID = C.cntryID
-JOIN Region R ON C.regID = R.regID
-WHERE countryData.PovertyRate > GlobalAverage.GlobalAveragePovertyRate
-GROUP BY R.regionName, countryData.year
+SELECT DISTINCT R.regionName AS region,  
+       countryData.year AS year, 
+       AVG(countryData.povertyRate) AS value 
+FROM ( 
+    SELECT DISTINCT PAI.cntryID, PAI.year, AVG(PAI.HEADCOUNT) AS povertyRate 
+    FROM PovertyAndIncome PAI 
+    JOIN DevelopmentIndicator DI ON PAI.cntryID = DI.cntryID AND PAI.year = DI.year AND PAI.INDID = DI.INDID 
+    WHERE DI.POPULATION > 0 AND PAI.HEADCOUNT > 0 
+    GROUP BY PAI.cntryID, PAI.year 
+    ORDER BY PAI.cntryID, PAI.year 
+) countryData 
+JOIN ( 
+    SELECT DISTINCT subquery.year, AVG(subquery.povertyRate) AS GlobalAveragePovertyRate 
+    FROM ( 
+        SELECT DISTINCT PAI.cntryID, PAI.year, (PAI.HEADCOUNT) AS povertyRate 
+        FROM PovertyAndIncome PAI 
+        JOIN DevelopmentIndicator DI ON PAI.cntryID = DI.cntryID AND PAI.year = DI.year AND PAI.INDID = DI.INDID 
+        WHERE DI.POPULATION > 0 AND PAI.HEADCOUNT > 0 
+    ) subquery 
+    WHERE subquery.year >= 1960 
+    GROUP BY subquery.year 
+    ORDER BY subquery.year 
+) GlobalAverage ON countryData.year = GlobalAverage.year 
+JOIN Country C ON countryData.cntryID = C.cntryID 
+JOIN Region R ON C.regID = R.regID 
+WHERE countryData.PovertyRate > GlobalAverage.GlobalAveragePovertyRate 
+GROUP BY R.regionName, countryData.year 
 ORDER BY region, year;
-
 
 -- workHours
-SELECT R.regionName AS region, 
+SELECT DISTINCT R.regionName AS region, 
        WH.year AS year, 
-       AVG(WH.annualWorkHrsWorker) AS value
-FROM Region R
-JOIN Country C ON R.regID = C.regID
-JOIN WorkingHours WH ON C.cntryID = WH.cntryID
-JOIN DevelopmentIndicator DI ON WH.indId = DI.indId AND WH.cntryID = DI.cntryID AND WH.year = DI.year
-WHERE WH.ANNUALWORKHRSWORKER IS NOT NULL AND WH.ANNUALWORKHRSWORKER > 0
-GROUP BY R.regionName, WH.year
-ORDER BY region, year;
+       AVG(WH.annualWorkHrsWorker) AS value 
+    FROM Region R 
+    JOIN Country C ON R.regID = C.regID 
+    JOIN WorkingHours WH ON C.cntryID = WH.cntryID 
+    JOIN DevelopmentIndicator DI ON WH.indId = DI.indId AND WH.cntryID = DI.cntryID AND WH.year = DI.year 
+    WHERE WH.ANNUALWORKHRSWORKER IS NOT NULL AND WH.ANNUALWORKHRSWORKER > 0 
+    GROUP BY R.regionName, WH.year 
+    ORDER BY region, year;
 
 
 

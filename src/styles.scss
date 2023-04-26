@@ -11,8 +11,9 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   align-content: stretch;
   width: 100%;
   margin: auto;
-  height: 75%;
   flex-direction: column;
+  padding: 5vw;
+  box-sizing: border-box;
   }
 .container-flex {
   display: flex;

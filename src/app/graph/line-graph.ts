@@ -1,18 +1,4 @@
-import {
-  select,
-  scaleLinear,
-  ScaleLinear,
-  scaleOrdinal,
-  ScaleOrdinal,
-  line,
-  Line,
-  axisBottom,
-  axisLeft,
-  Axis,
-  pointer,
-  extent,
-  format,
-} from 'd3';
+import * as d3 from 'd3';
 import * as d3ColorScale from 'd3-scale-chromatic';
 import { ElementRef } from '@angular/core';
 import {
@@ -20,6 +6,7 @@ import {
   LineGraphDataPoint,
   Query,
 } from '../models/data.models';
+import { Tooltip } from './tooltip';
 
 export class LineGraph {
   private svg: any; // Changed from 'any' to 'd3.Selection<SVGSVGElement, unknown, null, undefined>'
@@ -27,17 +14,17 @@ export class LineGraph {
   private readonly width: number;
   private readonly height: number;
 
-  private xScale: ScaleLinear<number, number> = scaleLinear();
-  private yScale: ScaleLinear<number, number> = scaleLinear();
-  private xAxis!: Axis<number | { valueOf(): number }>;
-  private yAxis!: Axis<number | { valueOf(): number }>;
-  private colorScale: ScaleOrdinal<string, string> = scaleOrdinal(
+  private xScale: d3.ScaleLinear<number, number> = d3.scaleLinear();
+  private yScale: d3.ScaleLinear<number, number> = d3.scaleLinear();
+  private xAxis!: d3.Axis<number | { valueOf(): number }>;
+  private yAxis!: d3.Axis<number | { valueOf(): number }>;
+  private colorScale: d3.ScaleOrdinal<string, string> = d3.scaleOrdinal(
     d3ColorScale.schemeCategory10
   );
 
   private graphs: LineGraphData[] = [];
 
-  private lineGenerator: Line<LineGraphDataPoint> = line<LineGraphDataPoint>()
+  private lineGenerator: d3.Line<LineGraphDataPoint> = d3.line<LineGraphDataPoint>()
     .x((d) => this.xScale(d.year))
     .y((d) => this.yScale(d.value));
 
@@ -60,7 +47,7 @@ export class LineGraph {
   }
 
   private createSvg(): void {
-    this.svg = select(this.graphContainer.nativeElement)
+    this.svg = d3.select(this.graphContainer.nativeElement)
       .append('svg')
       .attr('width', this.width + this.margin.left + this.margin.right)
       .attr('height', this.height + this.margin.top + this.margin.bottom)
@@ -69,13 +56,13 @@ export class LineGraph {
   }
 
   private initScales(): void {
-    this.xScale = scaleLinear().range([0, this.width]);
-    this.yScale = scaleLinear().range([this.height, 0]);
+    this.xScale = d3.scaleLinear().range([0, this.width]);
+    this.yScale = d3.scaleLinear().range([this.height, 0]);
   }
 
   private initAxes(): void {
-    this.xAxis = axisBottom(this.xScale).tickFormat(format('d'));
-    this.yAxis = axisLeft(this.yScale);
+    this.xAxis = d3.axisBottom(this.xScale).tickFormat(d3.format('d'));
+    this.yAxis = d3.axisLeft(this.yScale);
     this.createAxes();
   }
 
@@ -87,7 +74,7 @@ export class LineGraph {
       .call(this.xAxis);
 
     this.svg.append('g').attr('class', 'y-axis').call(this.yAxis);
-  }
+ }
 
   private createLabels(title: string, x: string, y: string): void {
     this.createLabel(title, this.width / 2, -10, false); // title
@@ -98,7 +85,7 @@ export class LineGraph {
       false
     ); // x-axis
     this.createLabel(y, -this.height / 2, -40, true); // y-axis
-  }
+ }
 
   private createLabel(
     title: string,
@@ -124,8 +111,8 @@ export class LineGraph {
 
   private updateDomain(data: LineGraphDataPoint[]): void {
     if (data.length > 0) {
-      this.xScale.domain(extent(data, (d) => d.year) as [number, number]);
-      this.yScale.domain(extent(data, (d) => d.value) as [number, number]);
+      this.xScale.domain(d3.extent(data, (d) => d.year) as [number, number]);
+      this.yScale.domain(d3.extent(data, (d) => d.value) as [number, number]);
     }
   }
 
@@ -138,13 +125,13 @@ export class LineGraph {
       .attr('d', this.lineGenerator)
       .style('fill', 'none')
       .style('stroke', this.colorScale(color))
-      .style('stroke-width', '2');
+      .style('stroke-width', '4');
   }
 
   private updateAxes(): void {
     this.svg.select('.x-axis').transition().duration(750).call(this.xAxis);
     this.svg.select('.y-axis').transition().duration(750).call(this.yAxis);
-  }
+ }
 
   updateData(graphs: Query): void {
     const allGraphData: LineGraphDataPoint[] = [];
@@ -165,40 +152,40 @@ export class LineGraph {
   }
 
   private addTooltip(): void {
-    const tooltip = select('body')
+    const tooltip = d3.select('body')
       .append('div')
-      .style('position', 'absolute')
-      .style('z-index', '10')
-      .style('display', 'none')
-      .style('background', '#fff');
+      .style("position", "absolute")
+      .style("z-index", "10")
+      .style("display", "none")
+      .style("background", "#fff")
 
     this.svg
       .on('mouseover', (event: MouseEvent) => {
-        const [x, y] = pointer(event);
+        // Handle mousemove event: show tooltip with relevant data
+        const [x, y] = d3.pointer(event);
         const mouseXValue = this.xScale.invert(x);
         const mouseYValue = this.yScale.invert(y);
+        
 
+        // get ID of the line that the mouse is hovering over
         const mouseOverID = document
           .elementsFromPoint(event.x, event.y)
           .filter((element) => {
-            return (
-              element != null &&
-              element != undefined &&
-              element.tagName === 'path'
-            );
+            return element != null && element != undefined && element.tagName === 'path'
           })[0];
-
-        const regionName = mouseOverID ? mouseOverID.id : 'N/A';
+          
+        const region = mouseOverID ? mouseOverID.id : 'N/A';
 
         tooltip
           .style('display', 'block')
           .style('left', `${event.pageX}px`)
-          .style('top', `${event.pageY}px`).html(`Region: ${regionName} <br/>
-            Year: ${mouseXValue.toFixed(
-              0
-            )}<br/>${this.title}: ${mouseYValue.toFixed(2)}`);
+          .style('top', `${event.pageY}px`)
+          .html(`Region: ${region} <br/>
+          Year: ${mouseXValue.toFixed(0)} <br/>
+          ${this.title}: ${mouseYValue.toFixed(2)}`);
       })
       .on('mouseout', () => {
+        // Hide tooltip when the mouse leaves the SVG area
         tooltip.style('display', 'none');
       });
   }

@@ -94,3 +94,23 @@
 td {
   text-align: center;
 }
+div {  
+  text-align: center;
+}
+
+.contact-info {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 5vw;
+}
+.p-r {
+  padding-right: 5vw;
+}
+.p-l {
+  padding-left: 5vw;
+}
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
