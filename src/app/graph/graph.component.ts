@@ -1,9 +1,10 @@
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
-import { LineGraph } from '../graph/line-graph';
+import { Component, OnInit, ElementRef, ViewChild, QueryList } from '@angular/core';
+import { LineGraph } from './line-graph';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { QueryDataService } from '../services/query-data.service';
-import { LineGraphData } from '../models/line-graph-data.model';
+import { DataService } from '../services/data.service';
 import { QueryTitle, queryTitles } from '../models/title.model';
+import { Query, LineGraphData } from '../models/data.models';
+import { catchError, map, tap } from 'rxjs';
 
 @Component({
   selector: 'app-graph',
@@ -13,10 +14,12 @@ import { QueryTitle, queryTitles } from '../models/title.model';
 export class GraphComponent implements OnInit {
   @ViewChild('graphContainer', { static: true }) graphContainer!: ElementRef;
   private lineGraph!: LineGraph;
+  query!: Query;
+  queryData!: LineGraphData[];
 
   title!: string;
 
-  constructor(private queryDataService: QueryDataService, private route: ActivatedRoute) {
+  constructor(private dataService: DataService, private route: ActivatedRoute) {
     this.route.paramMap.subscribe((params: ParamMap) => {
       this.updateTitle(params);
     });
@@ -25,11 +28,8 @@ export class GraphComponent implements OnInit {
   ngOnInit(): void {
     this.route.paramMap.subscribe((params: ParamMap) => {
       this.updateTitle(params);
-      this.queryDataService.loadQuery(this.title);
-    });
-    this.queryDataService.queries.subscribe((data: LineGraphData[]) => {
-      this.initializeLineGraph();
-      this.lineGraph.updateData(data);
+      this.initializeLineGraph(this.title);
+      this.loadData(this.title);
     });
   }
 
@@ -37,20 +37,22 @@ export class GraphComponent implements OnInit {
     this.title = params.get('title') || 'workHours';
   }
 
-  initializeLineGraph(): void {
+  initializeLineGraph(id: string): void {
     // Remove the previous graph if it exists.
     this.graphContainer.nativeElement.innerHTML = '';
     
-    const graphTitle = this.getGraphTitle(this.title);
-    const indicator = this.getGraphIndicator(this.title);
+    const graphTitle = queryTitles.find((queryTitle: QueryTitle) => queryTitle.id === id)?.title || '';
+    const indicator = queryTitles.find((queryTitle: QueryTitle) => queryTitle.id === id)?.indicator || '';
     this.lineGraph = new LineGraph(this.graphContainer, graphTitle, indicator);
   }
-
-  getGraphTitle(id: string): string {
-    return queryTitles.find((queryTitle: QueryTitle) => queryTitle.id === id)?.title || '';
-  }
-
-  getGraphIndicator(id: string): string {
-    return queryTitles.find((queryTitle: QueryTitle) => queryTitle.id === id)?.indicator || '';
+  
+  private loadData(id: string): void {
+    this.dataService.getQueryData(id).subscribe(
+      (query: Query) => {
+        this.query = query;
+        console.log('queryData:', this.query);
+        this.lineGraph.updateData(this.query);
+      }
+    );
   }
 }

@@ -5,7 +5,7 @@ from db.database_manager import DatabaseManager
 from db.data_service import DataService
 
 app = Flask(__name__)
-cors = CORS(app, resources={r"/*": {"origins": "*"}})
+cors = CORS(app)
 
 db_manager = DatabaseManager()
 data_service = DataService(db_manager)

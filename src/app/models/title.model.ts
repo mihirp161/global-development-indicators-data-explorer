@@ -1,3 +1,5 @@
+import { LineGraphData } from "./data.models";
+
 export interface QueryTitle {
     id: string;
     title: string;
@@ -31,3 +33,11 @@ export const queryTitles: QueryTitle[] = [
         indicator: 'Number of refugees accepted'
     }
 ];
+
+export interface Query {
+    title: QueryTitle;
+    // colloquial: string;
+    indicators: string[];
+    topics: [];
+    data: LineGraphData[];
+}

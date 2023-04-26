@@ -1,6 +1,6 @@
 import { Component, Inject, inject } from '@angular/core';
 import { MatSnackBar, MatSnackBarRef, MAT_SNACK_BAR_DATA } from '@angular/material/snack-bar';
-import { ApiService } from '../services/api.service';
+import { DataService } from '../services/data.service';
 
 @Component({
   selector: 'tuples-button',
@@ -33,8 +33,8 @@ export class TuplesButtonComponent {
 export class NumTuplesComponent {
   numTuples: number = 0;
   // on click, open a modal that displays the number of tuples as a snackbar
-  constructor(private apiService: ApiService) { 
-      this.apiService.fetchNumTuples().subscribe((data: any) => {
+  constructor(private dataService: DataService) { 
+      this.dataService.getNumTuples().subscribe((data: any) => {
         this.numTuples = data[0];
       });
     }

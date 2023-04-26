@@ -12,7 +12,6 @@ class DataService:
         if (query == ValueError):
             return
         
-        query = query.split(";")[0].upper()
         
         cursor = self.db_manager.get_cursor()
         cursor.execute(query)
